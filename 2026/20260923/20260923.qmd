@@ -52,7 +52,7 @@ analysis perspective, there are two fundamental challenges:
 
 ## Example
 
-3. Before diving more deeply into the statistics, let's look at a prawctical
+3. Before diving more deeply into the statistics, let's look at a practical
 code example using the limma
 package.
 The block below loads our software packages and sets a random number seed for
