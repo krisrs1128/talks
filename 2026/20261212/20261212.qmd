@@ -1,0 +1,22 @@
+---
+title: User-Friendly and Efficient Synthetic Null Generation in Spatial Omics Studies
+author: Kris Sankaran
+institute: University of Wisconsin - Madison
+bibliography: references.bib
+date: December 12, 2026
+execute:
+    message: false
+    warning: false
+    cache: true
+citeproc: false
+filters:
+  - split-refs.lua
+format:
+  revealjs:
+    width: 1200
+    margin: 0.04
+    css: styles.css
+    embed-resources: false
+    template-partials:
+      - title-slide.html
+---
