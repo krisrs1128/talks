@@ -1,0 +1,188 @@
+---
+# Slide content lives in sections/*.qmd (background, problem, simulator, results, wrap-up); see PLAN.md.
+title: User-Friendly and Efficient Synthetic Null Generation in Spatial Omics Studies
+author: Kris Sankaran
+institute: University of Wisconsin - Madison
+bibliography: references.bib
+date: December 12, 2026
+execute:
+    message: false
+    warning: false
+    cache: true
+citeproc: false
+filters:
+  - split-refs.lua
+format:
+  revealjs:
+    width: 1200
+    margin: 0.04
+    css: styles.css
+    slide-level: 3
+    slide-number: true
+    embed-resources: false
+    template-partials:
+      - title-slide.html
+---
+
+### Spatial Biology
+
+:::: {.columns}
+::: {.column width="30%"}
+![One of the first clues that living things are made from cells [@hooke1665].](figures/s02_hooke_cork.png){fig-align="center"}
+:::
+::: {.column width="50%"}
+![Spatially-varying gene expression patterns in liver cells [@Wang2025]. ](figures/ella_spatial.png){fig-align="center"}
+:::
+::::
+
+::: {.message}
+Spatial organization is fundamental to biology. Newer genomics technologies
+allow us to study molecular biology within its spatial context.
+:::
+
+---
+
+### Improvements in Resolution
+
+![An early study found that gene expression clusters tended to be colocated [@Sthl2016]](figures/coarse_spatial.png)
+
+::: {.message}
+Spatial sequencing technologies have been under active development for ~ 10
+years. Recent advances have focused on improving spatial resolution and the
+number of genes that can be simultaneously profiled.
+:::
+
+---
+
+### Improvements in Resolution
+
+![Recent technologies can detect individual gene transcripts [@xenium].](figures/high_res_spatial.png)
+
+::: {.message}
+Spatial sequencing technologies have been under active development for ~ 10
+years. Recent advances have focused on improving spatial resolution and the
+number of genes that can be simultaneously profiled.
+:::
+
+---
+
+### Detecting Spatial Marker Genes
+
+A practical task that many biologists are interested in is,
+
+- Identify the spatial regions with shared gene expression patterns.
+- Look for those genes that are differentially expressed between them.
+
+![](figures/spatial_de_example.png)
+
+---
+
+### Selection Bias
+
+This procedure suffers from selection bias, which can be seen even in non-spatial data.
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figures/s05_selection_bias_scatter.png){fig-align="center" height="440"}
+:::
+::: {.column width="50%"}
+![](figures/s05_pvalue_hist.png){fig-align="center" height="440"}
+:::
+::::
+
+---
+
+### Approach
+
+---
+
+### ClusterDE
+
+The solution proposed in ClusterDE is to ,
+
+1. Apply the full clustering and differential testing workflow to a synthetic
+null control.
+
+2. Use the associated scores can be used to calibrate the selection threshold.
+
+This addresses the same problem as [@Gao], but using simulation rather than
+relying on theory.
+
+---
+
+### Algorithm
+
+[give notation, theoretical description of scores and contrast procedure]
+
+---
+
+### Example
+
+[show the calibration histogram]
+
+---
+
+### Synthetic Null Simulation
+
+To simulate the null, we use the scDesigner package.
+
+- It supports several kinds of likelihood present in omics data (e.g., negative binomial and truncated zero-inflated gaussian)
+- It includes a shared syntax for modeling smooth spatial variation with a Gaussian process or thin plate spline basis.
+
+It's designed to work closely with the scanpy software ecosystem.
+
+---
+
+### Intuition
+
+With this spatial null, ClusterDE null filters out genes with smooth variation
+across boundaries. This helps us concentrate on more promising follow-up
+experiments.
+
+![](figures/clusterde_illustrate_spatial.png)
+
+---
+
+### Scalability
+
+We took a number of steps to ensure that these models can be applied to data
+with > 100K cells and > 10K genes.
+
+- Support a Nystrom approximation in the spatial kernel evaluations.
+- Estimate the model iteratively without ever reading all cells from disk.
+- Use the method of moments for initialization.
+- Pass costly matrix multiplications to the GPU.
+
+---
+
+### Scalability
+
+![](figures/s14_benchmark_runtime.png){fig-align="center"}
+
+---
+
+### Code
+
+Packages: [scDesigner](https://github.com/krisrs1128/scDesigner), [clusterde-py](https://github.com/krisrs1128/clusterde)
+
+```python
+from scdesigner.simulators import SpatialNegBinCopula
+from clusterde_py import find_markers_single, spatial_leiden_two_clusters
+
+result = find_markers(
+    spatial_dataset, "cluster",
+    null_kwargs={"simulator": SpatialNegBinCopula(mean_df=30, estimator="ledoit_wolf")}
+    cluster_fn=spatial_leiden_two_clusters
+)
+result[result["is_DE"]]
+```
+
+---
+
+### Case Study
+
+---
+
+---
+
+### References {.smaller}
