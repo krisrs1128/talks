@@ -1,5 +1,4 @@
 ---
-# Slide content lives in sections/*.qmd (background, problem, simulator, results, wrap-up); see PLAN.md.
 title: User-Friendly and Efficient Synthetic Null Generation in Spatial Omics Studies
 author: Kris Sankaran
 institute: University of Wisconsin - Madison
@@ -92,7 +91,7 @@ This procedure suffers from selection bias, which can be seen even in non-spatia
 
 ---
 
-### Approach
+## Approach
 
 ---
 
@@ -110,15 +109,66 @@ relying on theory.
 
 ---
 
-### Algorithm
+### Test Statistics
 
-[give notation, theoretical description of scores and contrast procedure]
+Let $X\in\mathbb R^{n\times G}$ be a cell-by-gene expression expression matrix.
+and $G$ genes. The clustering and testing procedure is expected to return
+scores,
+
+$$
+s:\mathbb R^{n\times G}\longrightarrow\mathbb R^G.
+$$
+
+For example, the difference in gene $g$'s expression between the two clusters
+can be written as,
+
+$$
+s_g(X)=-\log_{10}p_g(X).
+$$
+
+This is subject to the same selection bias as above.
 
 ---
 
-### Example
+### Contrast statistic
 
-[show the calibration histogram]
+We fit a null model $P_0$ to $X$ and draw a synthetic null dataset $X^0$.  For
+each gene, let
+
+$$
+D_g=s_g(X)-s_g(X^0).
+$$
+
+Large values indicate that the difference across clusters is larger than could
+appear due to selection bias under the null.
+
+Ideally, if a gene is truly null, then the contrast statistic should be
+symmetric.
+
+$$
+D_g\overset{d}{=}-D_g.
+$$
+
+---
+
+### FDR Estimation
+
+For $t>0$, set
+
+$$
+R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
+$$
+
+$R(t)$ are the set of rejected genes. Under symmetry of the null, we can
+estimate the number of false discoveries using the tail area $|L(t)|$.
+
+Let $\mathcal T$ index the genes with positive contrast statistic. For a target
+FDR $q\in(0,1)$, we set the threshold,
+
+$$
+t_* = \min\{t\in\mathcal T:|L(t)|\le q\,|R(t)|\},
+\qquad \mathcal S=R(t_*).
+$$
 
 ---
 
@@ -167,19 +217,72 @@ Packages: [scDesigner](https://github.com/krisrs1128/scDesigner), [clusterde-py]
 
 ```python
 from scdesigner.simulators import SpatialNegBinCopula
-from clusterde_py import find_markers_single, spatial_leiden_two_clusters
+from clusterde_py import find_markers, spatial_leiden_two_clusters
 
+simulator = SpatialNegBinCopula(
+    mean_df=30, spatial_cols=("x_um", "y_um"), estimator="ledoit_wolf"
+)
 result = find_markers(
-    spatial_dataset, "cluster",
-    null_kwargs={"simulator": SpatialNegBinCopula(mean_df=30, estimator="ledoit_wolf")}
-    cluster_fn=spatial_leiden_two_clusters
+    adata_pair, "cluster", "3", "7",
+    null_kwargs={"simulator": simulator, "seed": 42},
+    cluster_fn=spatial_leiden_two_clusters,
+    cluster_kwargs=CLUSTER_KWARGS,
+    correct=True, n_rep=20,
 )
 result[result["is_DE"]]
 ```
 
+## Case Study
+
 ---
 
-### Case Study
+### Colorectal Cancer Data
+
+[@Oliveira2025] gathered spatial expression data from colorectal cancer samples.
+Their goal was to understand how expression varies across the tumor
+microenvironment.
+
+![](figures/s17_crc_celltypes.png){fig-align="center"}
+
+---
+
+### Colorectal Cancer Data
+
+Their analysis identifies separate immune populations whose expression may
+either suppress or exacerbate tumor proliferation. The function of the immune
+cell type depends on its spatial context.
+
+![](figures/s17_crc_celltypes.png){fig-align="center"}
+
+
+---
+
+### Spatial domains
+
+At high resolution, we may be sensitive to spatial clusters with more specific
+expression profiles, but it might be harder to identify genes that are enriched
+in those niches.
+
+![](figures/s19_leiden_resolutions.png){fig-align="center"}
+
+---
+
+### Marker Genes
+
+![](figures/s20_pair_regions.png){fig-align="center"}
+
+If we apply a naive Wilcoxon test (+ BH adjustment), we identify **31** marker genes
+differentiating domains 3 and 7.
+
+---
+
+### Contrast Scores
+
+![](figures/s22_contrast_hist.png){fig-align="center"}
+
+The histogram shows mean corrected contrasts over 20 null draws. Each draw is
+calibrated using its negative contrast tail; final calls require selection in at
+least 10 of the 20 draws.
 
 ---
 
