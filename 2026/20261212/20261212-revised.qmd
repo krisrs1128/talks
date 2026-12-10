@@ -110,34 +110,59 @@ simulation rather than theory.
 ### Test Statistics
 
 Let $X\in\mathbb R^{N\times G}$ be a cell-by-gene expression expression matrix.
-and $G$ genes. If we cluster and test the difference in gene $g$'s expression,
-we would have,
+If we cluster and test the difference in gene $g$'s expression, we could
+measure,
 
 $$
 s_g(X)=-\log p_g(X).
 $$
 
-This is subject to the same selection bias as before.
+The usual $p$-value thresholds are not valid, but we still expect this to be
+larger if there is a real difference between clusters.
 
 ---
 
-### Contrast statistic
+### Contrast Scores
 
-ClusterDE fits a null model $P_0$ to $X$ and draws a synthetic null $X^0$.  For
-each gene, let
+The ClusterDE method,
+
+1. Fits a null model $P_0$ to $X$ that forces all genes to belong to one
+cluster
+2. Draws a synthetic null $X^0$ from this model.
+
+3. Defines contrast scores,
 
 $$
 D_g=s_g(X)-s_g(X^0).
 $$
 
-Large values indicate that the difference across clusters is larger than could
-appear due to selection bias.
+---
 
-Ideally, if a gene is null, then its contrast statistic should be symmetric.
+### Null Model: Transcriptomic Assays
 
-$$
-D_g\overset{d}{=}-D_g.
-$$
+Use a negative binomial copula with no systematic differences in gene means, gene dispersions, or gene-gene covariances across cells.
+
+This null will make us sensitive to genes that have bimodal expression picked up
+by a clustering algorithm.
+
+---
+
+### Null Model: Spatial Data
+
+Use a negative binomial copula with a smooth spatial variation in gene means and
+dispersions.
+
+This null will make us sensitive to genes with sharp transitions along
+boundaries.
+
+---
+
+### Properties
+
+1. If gene $g$ is null and $P_0$ is correctly modeled, then $D_g$ is symmetric around 0.
+
+1. If there is a true signal for gene $g$ (will be made precise soon), then
+$D_g$ is more likely to be positive.
 
 ---
 
@@ -156,13 +181,13 @@ estimate the number of false discoveries using the tail area $|L(t)|$.
 
 ### FDR Estimation
 
-Let $T$ index the genes with positive contrast statistic. For a target
-FDR $q$, we set the threshold,
+For a target FDR $q$, pick the smallest (most liberal) threshold with where the
+estimated false discovery proportion is controlled,
 
 $$
 \begin{align*}
-t_* &= \min\{t\in T:|L(t)|\le q\,|R(t)|\}\\
-S&=R(t_*).
+   t_* &= \min\Big\{t\in T:\ \frac{1+|L(t)|}{|R(t)|\vee 1}\le q\Big\} \\
+   S&=R(t_*).
 \end{align*}
 $$
 
@@ -295,6 +320,21 @@ associated contrast statistics.
 Only one gene is flagged as a marker, but its expression pattern seems more
 clearly associated with the cluster boundaries than those from the naive
 analysis.
+
+---
+
+### Acknowledgments
+
+:::: {.columns}
+::: {.column width="70%"}
+* Contact: ksankaran@wisc.edu
+* Lab Members: Yuliang Peng, Langtian Ma, Cameron Jones, Jiaxin Ye, Helena Huang, Jiarui Gong
+* Funding: NIGMS R01GM152744, NIAID R01AI184095, Gates INV-072185, NIH R01HG014687
+:::
+::: {.column width="30%"}
+![](figures/s27_qr_scdesigner.png){fig-align="center" width="260"}
+:::
+::::
 
 ---
 
