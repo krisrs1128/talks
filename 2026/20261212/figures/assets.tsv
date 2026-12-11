@@ -1,0 +1,39 @@
+file	kind	width	height	slide	description
+cover.png	data	2400	720	S01	Wide banner of the CRC section (tumor red, rest muted blue-grey), no text. CSS caps height at 37vh.
+s02_hooke_cork.png	paper-crop	1000	900	S02	Hooke 1665 Micrographia Scheme XI (cork sections A and B). Public domain scan (Gutenberg #15491 or Wikimedia Commons).
+s02_immune_near_tumor.png	sim	1400	800	S02	Cartoon simulation, 2 or 3 panels. Cell map (tumor blob + scattered T cells); the same T cells colored by a gene that switches on only near the tumor; optionally expression vs distance.
+s03_visium_spots.png	data	1000	1000	S03	Pseudo-Visium of the CRC crop: 55 um spots at 100 um pitch built by summing 8 um bins, colored by tumor fraction. Scale bar.
+s03_visiumhd_bins.png	data	1000	1000	S03	The SAME crop as native 8 um bins colored by tumor/rest, same extent and scale bar as the pseudo-Visium panel.
+s03_xenium_example.png	paper-crop	1000	1000	S03	Xenium panel from Janesick 2023 showing transcripts inside segmented cells (clear subcellular dots).
+s04_tradeoff.png	hand-drawn	1600	1000	S04	KRIS DRAWS: x = spatial resolution, y = genes measured; technologies as blobs; the frontier trade-off.
+s05_selection_bias_scatter.png	sim	1000	1000	S05	One Gaussian population split in two by k-means: PC scatter with the cut, plus an inset strip of one gene by cluster (looks differential).
+s05_pvalue_hist.png	sim	1000	1000	S05	Two stacked histograms of per-gene p-values: labels permuted (uniform) vs labels from clustering the same data (spike near 0).
+s06_clusterde_pipeline.png	hand-drawn	2200	1000	S06	KRIS DRAWS: target data and synthetic null both -> cluster -> DE test -> contrast = target minus null.
+s06_clusterde_fig1c_crop.png	paper-crop	1400	1100	S06	FALLBACK: crop of ClusterDE Fig. 1c (docs/clusterde.pdf page 19).
+s07_contrast_fdr.png	sim	2200	1000	S07	2 rows x 3 cols. Row 1 single population (no markers), row 2 two populations (100 markers). Target vs null -log10 p; contrast histogram with threshold t and mirrored tail; naive vs ClusterDE calls.
+s08_spatial_smooth_vs_sharp.png	sim	1600	800	S08	Toy grid. Three maps: smooth-gradient gene, sharp-step gene, noise gene, with the domain cut and the resulting p-values.
+s08_transect_null.png	sim	1600	800	S08	1D transect across the boundary: counts, true mean, smooth null fit (scDesigner). The null bends but cannot jump.
+s08_clusterde_fig1b_crop.png	paper-crop	1400	1000	S08	OPTIONAL: crop of ClusterDE Fig. 1b (page 19), spatial double-dipping illustration.
+s09_null_smoothness_toy.png	sim	2200	1000	S09	Toy data. Columns: null df low/medium/high. Row 1 transect with null fit; row 2 contrast histogram for smooth, boundary and noise genes.
+s10_simulator_anatomy.png	hand-drawn	2200	1000	S10	KRIS DRAWS: data -> marginal per gene (NB, mean = cluster + f(space)) -> copula across genes -> sample.
+s11_gp_basis.png	data	2200	800	S11	First 6 GP basis functions from scDesigner's GPBasis over the CRC crop coordinates.
+s13_nullify_heatmap.png	sim	2200	1000	S13	Heatmap of fitted mean coefficients (genes x terms) before and after nullify() zeroes a block.
+s14_benchmark_runtime.png	paper-crop	2000	1000	S14	Panels B and C (runtime, peak memory vs cells) from docs/software_manuscript.pdf Fig. 2, native resolution.
+s14_runtime_bars.png	data	1400	1000	S14	Clean replot of the runtime table (scDesign3 vs scDesigner CPU/GPU), log scale, all datasets.
+s15_backed_diagram.png	hand-drawn	1600	1000	S15	KRIS DRAWS: h5ad on disk -> chunks -> minibatch fit; never whole matrix in RAM.
+s15_memory_bars.png	data	1100	1000	S15	Peak memory: scDesign3 7.9 GB vs scDesigner 571 MB (HVG embryo atlas) plus any measured backed run on the CRC section.
+s17_crc_celltypes.png	data	2200	1000	S17	Left: tumor vs rest (Periphery column). Right: coarse cell types (UnsupervisedL1). 30k-bin crop.
+s18_gene_maps_grid.png	data	2200	1000	S18	4x6 small multiples: 24 informative genes as spatial maps on the CRC crop (no axes, shared style).
+s19_leiden_resolutions.png	data	2200	700	S19	1x4 strip: spatial-Leiden domains at resolutions 0.3/0.5/0.8/1.2 with k in titles; same palette, no legends.
+s20_pair_regions.png	data	2200	1000	S20	Left: adjacent components of clusters 3 and 7 in the QC-filtered crop. Right: ranked raw naive p-values, BH reference, and call count.
+s21_real_vs_sim_maps.png	data	2200	1000	S21	Same 3 genes, real (top) vs simulated (bottom), same color scale. Genes chosen by a stated rule.
+s21_moments.png	data	1100	1000	S21	Gene means and SDs, real vs simulated, identity line (scdiagnostics.compare_moments or own).
+s22_contrast_hist.png	data	1600	1000	S22	Mean corrected contrasts across 20 null draws. Finite scores capped above at 10; nonfinite counts explicit. Zero reference, no inferred ensemble cutoff.
+s23_selected_gene.png	data	2200	1100	S23	Selected gene expression, log1p raw counts across the crop, beside tested components of clusters 3 and 7.
+s23_naive_vs_clusterde.png	data	1400	1000	S23	Number of genes called by naive DE vs ClusterDE for the chosen pair.
+s24_top_genes_maps.png	data	2200	1100	S24	Top genes: naive-only vs ClusterDE-retained, as maps on the pair region.
+s24_transects.png	data	1400	800	S24	Expression along a transect across the boundary for 2 retained and 2 naive-only genes.
+s25_sensitivity_real.png	data	2200	1000	S25	Real CRC pair, sweep over null df (and prevalence filter): number of naive vs ClusterDE calls and contrast histograms.
+s27_qr_scdesigner.png	data	600	600	S27	QR code to the scDesigner docs/repo.
+b1_clusterde_paper_spatial.png	paper-crop	2200	1100	B1	Backup: ClusterDE paper Fig. 6 (docs/clusterde.pdf pages 27 and 29) spatial results.
+b3_df_sweep_full.png	data	2200	1100	B3	Backup: full sweep (df x prevalence filter x correction) for the CRC pair.

@@ -1,0 +1,25 @@
+panel	ensembl_id	gene_symbol	symbol_source	moran_I	moran_rank	frac_bins_expressed	p99_log1p
+1	ENSG00000102837	OLFM4	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.8691	1	0.078	5.857
+2	ENSG00000275395	FCGBP	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.7528	3	0.053	4.872
+3	ENSG00000115386	REG1A	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.7217	4	0.042	4.414
+4	ENSG00000016490	CLCA1	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.7157	5	0.039	4.534
+5	ENSG00000198788	MUC2	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.7116	6	0.04	4.365
+6	ENSG00000168542	COL3A1	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6955	7	0.575	6.933
+7	ENSG00000108821	COL1A1	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6941	8	0.514	6.733
+8	ENSG00000122711	SPINK4	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6839	9	0.043	4.29
+9	ENSG00000086548	CEACAM6	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6834	10	0.214	4.621
+10	ENSG00000105388	CEACAM5	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6795	11	0.257	4.731
+11	ENSG00000205277	MUC12	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6671	12	0.254	4.84
+12	ENSG00000211592	IGKC	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6441	13	0.379	8.536
+13	ENSG00000211897	IGHG3	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6202	14	0.066	6.602
+14	ENSG00000164692	COL1A2	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6184	15	0.461	6.273
+15	ENSG00000211896	IGHG1	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.6153	16	0.185	7.268
+16	ENSG00000148346	LCN2	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.5867	17	0.075	4.471
+17	ENSG00000113140	SPARC	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.5573	18	0.466	6.137
+18	ENSG00000119888	EPCAM	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.5476	19	0.227	4.373
+19	ENSG00000118785	SPP1	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.5455	20	0.023	4.591
+20	ENSG00000211899	IGHM	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.5252	21	0.05	5.394
+21	ENSG00000100994	PYGB	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.5164	22	0.21	4.412
+22	ENSG00000132465	JCHAIN	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.497	23	0.081	5.319
+23	ENSG00000175084	DES	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.495	24	0.066	5.397
+24	ENSG00000211895	IGHA1	adata.var['gene_symbols'] (10x feature file, GEO GSM8594568)	0.4774	25	0.027	4.456
