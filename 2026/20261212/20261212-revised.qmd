@@ -122,8 +122,10 @@ larger if there is a real difference between clusters.
 
 ---
 
-### Contrast Scores
+### Contrast Scores {.compact}
 
+:::: {.columns}
+::: {.column width="62%"}
 The ClusterDE method,
 
 1. Fits a null model $P_0$ to $X$ that forces all genes to belong to one
@@ -132,37 +134,108 @@ cluster
 
 3. Defines contrast scores,
 
+    $$
+    D_g=s_g(X)-s_g(X^0).
+    $$
+
+    to detect genes whose expression between-cluster differences can't be explained
+    by selection bias in a one-cluster null.
+:::
+::: {.column width="38%"}
+![Suppose the real data are two clusters.](figures/clusterde_sketches/observed_clusters.png){fig-align="center" height="230"}
+
+![We fit the best one-cluster null $P_0$ to the same data](figures/clusterde_sketches/fitted_null.png){fig-align="center" height="230"}
+:::
+::::
+
+---
+
+### Contrast Scores
+
+:::: {.columns}
+::: {.column width="45%"}
+![](figures/clusterde_sketches/score_comparison.png){fig-align="center" height="480"}
+:::
+::: {.column width="55%"}
+Compare each gene's score on the real data, $s_g(X)$, with its score on the
+synthetic null, $s_g(X^0)$.
+
+- Null genes score similarly in both, so they scatter around the diagonal.
+- True markers score higher on the real data, so they sit above it.
+
+$D_g$ is the vertical distance from the diagonal.
+:::
+::::
+
+---
+
+### Null Model: Transcriptomic Assays {.compact}
+
+::::: {.columns}
+:::: {.column width="64%"}
+The procedure depends on the model $P_0$. For cell $n$ and gene $g$, we use,
 $$
-D_g=s_g(X)-s_g(X^0).
+X_{ng}\sim \mathrm{NB}(\mu_g,\varphi_g)
 $$
+parameterized by
+$$
+\mathbb E[X_{ng}]=\mu_g \qquad
+\mathrm{Var}(X_{ng})=\mu_g+\varphi_g\mu_g^2 .
+$$
+
+For gene-gene dependence, we use a copula,
+
+$$
+z_n\overset{iid}{\sim}N_G(0,R),\qquad
+X_{ng}=F_g^{-1}\big(\Phi(z_{ng})\big).
+$$
+
+where $F_g$ is the $\mathrm{NB}(\mu_g,\varphi_g)$ CDF and $\Phi$ is the standard normal CDF.
+::::
+:::: {.column width="36%"}
+![A gene consistent with $P_0$.](figures/clusterde_sketches/transcriptomic_unimodal.png){fig-align="center" height="200"}
+
+![A gene that cannot be well-approximated by $P_0$](figures/clusterde_sketches/transcriptomic_bimodal.png){fig-align="center" height="240"}
+::::
+:::::
+
+---
+
+### Null Model: Spatial Data {.compact}
+
+Let $s_n=(x_n,y_n)$ be the location of cell $n$ and model,
+
+$$
+X_{ng}\sim \mathrm{NB}(\mu_{ng},\varphi_g) \\
+\log\mu_{ng}=\beta_g+f_g(s_n),
+$$
+
+where $f_g$ is smooth^[We control the complexity, but this is admittedly heuristic.] (e.g., a
+Gaussian process or thin plate spline). We again use a copula to model gene-gene
+dependence.
+
+::: {.columns}
+::: {.column width="50%"}
+![The null allows for smooth spatial variation.](figures/clusterde_sketches/spatial_smooth.png){fig-align="center" height="210"}
+:::
+::: {.column width="50%"}
+![A sharp boundary suggests a true spatial cluster ("domain").](figures/clusterde_sketches/spatial_boundary.png){fig-align="center" height="210"}
+:::
+:::
 
 ---
 
 ### Null Model: Transcriptomic Assays
 
-Use a negative binomial copula with no systematic differences in gene means, gene dispersions, or gene-gene covariances across cells.
+Let $C_n$ be the data-dependent cluster assignment for cell $n$. In either the
+count or the spatial case, the goal is to test,
 
-This null will make us sensitive to genes that have bimodal expression picked up
-by a clustering algorithm.
+$$
+H_{0g}:\ \mu_g^{(C_n=0)}=\mu_g^{(C_n=1)}
+$$
 
----
-
-### Null Model: Spatial Data
-
-Use a negative binomial copula with a smooth spatial variation in gene means and
-dispersions.
-
-This null will make us sensitive to genes with sharp transitions along
-boundaries.
-
----
-
-### Properties
-
-1. If gene $g$ is null and $P_0$ is correctly modeled, then $D_g$ is symmetric around 0.
-
-1. If there is a true signal for gene $g$ (will be made precise soon), then
-$D_g$ is more likely to be positive.
+across genes $g$. Under this null, and $P_0$ is correctly modeled,
+then^[Remember $D_g = s_{g}(X) - s_{g}(X^0)$] $D_g$ is symmetric around 0.
 
 ---
 
@@ -174,8 +247,25 @@ $$
 R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 $$
 
+:::: {.columns}
+::: {.column width="45%"}
 $R(t)$ are the set of rejected genes. Under symmetry of the null, we can
 estimate the number of false discoveries using the tail area $|L(t)|$.
+:::
+::: {.column width="55%"}
+![Null genes (black), real signal (blue)](figures/clusterde_sketches/contrast_tails.png){fig-align="center" height="300"}
+:::
+::::
+
+---
+
+### FDR Estimation
+
+![](figures/clusterde_sketches/fdr_tail_ratio.png){fig-align="center" height="400"}
+
+::: {.message}
+By symmetry, $L(t)$ can be used to estimate the (unobserved) false discoveries in $R(t)$.
+:::
 
 ---
 
@@ -239,19 +329,22 @@ The pink points come from scDesigner's predecessor, scDesign3.
 
 Packages: [scDesigner](https://github.com/krisrs1128/scDesigner), [clusterde-py](https://github.com/krisrs1128/clusterde)
 
-```python
+```{.python code-font-size="0.6em"}
+import numpy as np
 from scdesigner.simulators import SpatialNegBinCopula
 from clusterde_py import find_markers, spatial_leiden_two_clusters
 
-# define null model simulator
 simulator = SpatialNegBinCopula(mean_df=30, spatial_cols=("x_um", "y_um"))
-
-# apply clusterde
+CLUSTER_KWARGS = {
+    "n_pcs": 30,
+    "resolutions": np.linspace(0.01, 1, 21).tolist(),
+    "coord_cols": ("x_um", "y_um"),
+}
 result = find_markers(
-    adata_pair, "cluster", "3", "7",
+    adata_pair, "cluster", "3", "7", fdr=0.05, n_rep=20,
     null_kwargs={"simulator": simulator},
     cluster_fn=spatial_leiden_two_clusters,
-    cluster_kwargs=CLUSTER_KWARGS
+    cluster_kwargs=CLUSTER_KWARGS, correct=True,
 )
 ```
 
@@ -282,7 +375,11 @@ depended on their spatial context.
 
 ### Data Preparation
 
-
+- Start with the P2CRC section at 8 µm resolution.
+- Keep bins with at least 20 counts and 10 expressed genes: 512,845 bins.
+- Crop 30,000 bins around the shifted tissue center.
+- Keep genes expressed in at least 5% of cropped bins: 1,232 genes.
+- Combine expression neighbors (30 PCs, 15 neighbors) with spatial KNN neighbors in micrometer coordinates.
 
 ---
 
@@ -301,7 +398,8 @@ in those niches.
 ![](figures/s20_pair_regions.png){fig-align="center"}
 
 If we apply a naive Wilcoxon test (+ Benjamini Hochberg adjustment), we identify
-31 marker genes differentiating domains 3 and 7.
+129 marker genes differentiating domains 3 and 7 across 4,760 bins in spatially
+adjacent components (FDR 5%).
 
 ---
 
@@ -309,17 +407,26 @@ If we apply a naive Wilcoxon test (+ Benjamini Hochberg adjustment), we identify
 
 ![](figures/s22_contrast_hist.png){fig-align="center"}
 
-We sampled 20 independent draws from $P_{0}$ to find the genes that are
-consistently flagged as marker genes ("ClusterDE Stable"). These are the
-associated contrast statistics.
+We use a "stable" version of ClusterDE that samples replicates $X_0 \sim P_{0}$
+and flags marker genes that are significant in at least half of them.
 
 ---
 
-### Selected Gene
+### ClusterDE Selected Gene
 
-Only one gene is flagged as a marker, but its expression pattern seems more
-clearly associated with the cluster boundaries than those from the naive
-analysis.
+![](figures/s23_selected_gene.png){fig-align="center" height="430"}
+
+ClusterDE selects **IGKC** (`ENSG00000211592`) for higher expression in domain 3 than 7.
+
+---
+
+### Naive Selected Genes
+
+![](figures/s24_naive_only_genes.png.){fig-align="center" height="430"}
+
+These are four randomly chosen significant genes from the baseline approach. It
+allows many more very sparse genes to pass through, which can make follow-up
+challenging.
 
 ---
 
