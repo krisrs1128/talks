@@ -329,21 +329,22 @@ The pink points come from scDesigner's predecessor, scDesign3.
 Packages: [scDesigner](https://github.com/krisrs1128/scDesigner), [clusterde-py](https://github.com/krisrs1128/clusterde)
 
 ```{.python code-font-size="0.6em"}
-import numpy as np
 from scdesigner.simulators import SpatialNegBinCopula
 from clusterde_py import find_markers, spatial_leiden_two_clusters
 
+# setup simulator
 simulator = SpatialNegBinCopula(mean_df=30, spatial_cols=("x_um", "y_um"))
-CLUSTER_KWARGS = {
+cluster_kwargs = {
     "n_pcs": 30,
-    "resolutions": np.linspace(0.01, 1, 21).tolist(),
-    "coord_cols": ("x_um", "y_um"),
+    "resolutions": np.linspace(0.01, 1, 21)
 }
+
+# run clusterde
 result = find_markers(
-    adata_pair, "cluster", "3", "7", fdr=0.05, n_rep=20,
+    adata_pair, "cluster", "3", "7",
     null_kwargs={"simulator": simulator},
     cluster_fn=spatial_leiden_two_clusters,
-    cluster_kwargs=CLUSTER_KWARGS, correct=True,
+    cluster_kwargs=cluster_kwargs
 )
 ```
 
@@ -422,21 +423,10 @@ challenging.
 
 ### Acknowledgments
 
-:::: {.columns}
-::: {.column width="70%"}
 * Contact: ksankaran@wisc.edu
 * Collaborators: Yiwen Yang, Qingyang Wang, Jingyi Jessica Li, Andres Colubri
 * Lab Members: Yuliang Peng, Langtian Ma, Cameron Jones, Jiaxin Ye, Helena Huang, Jiarui Gong
 * Funding: NIGMS R01GM152744, NIAID R01AI184095, Gates INV-072185, NIH R01HG014687
-:::
-::: {.column width="30%"}
-![](figures/s27_qr_scdesigner.png){fig-align="center" width="260"}
-:::
-::::
-
----
-
-### References {.smaller}
 
 ---
 
@@ -459,3 +449,5 @@ software ecosystem.
 - Filtered to genes expressed in at least 5% of cropped bins (1232 total)
 
 ---
+
+### References
