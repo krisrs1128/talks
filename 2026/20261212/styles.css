@@ -1,0 +1,161 @@
+/* Title slide custom layout */
+
+.custom-title-slide {
+  position: relative;
+  min-height: 60vh;
+  padding-bottom: 5em; /* Reserve space for the bottom row */
+}
+
+.custom-title-slide .title {
+  font-size: 1.6em !important;
+  text-align: left !important;
+  margin-bottom: 0.5em;
+  width: 100%;
+  margin-left: 0;
+  margin-top: .5em;
+}
+
+.custom-title-slide .title-slide-cover {
+  display: block;
+  max-width: 100%;
+  max-height: 37vh;
+  margin: 1em auto;
+}
+
+.custom-title-slide .title-slide-bottom-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 2em;
+  padding: 0;
+  box-sizing: border-box;
+}
+.custom-title-slide .title-slide-bottom-left,
+.custom-title-slide .title-slide-bottom-right {
+  min-width: 0;
+}
+.custom-title-slide .title-slide-bottom-left {
+  text-align: left;
+}
+.custom-title-slide .title-slide-bottom-right {
+  text-align: right;
+}
+.custom-title-slide .author-name {
+  font-weight: bold;
+  margin-bottom: 0.2em;
+}
+.custom-title-slide .lab-link a {
+  color: #14548C;
+  text-decoration: none;
+  font-size: 1em;
+}
+.custom-title-slide .seminar-name {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+}
+.custom-title-slide .seminar-date {
+  font-size: 1em;
+}
+
+.custom-title-slide .title {
+  font-size: 1.6em !important;
+  text-align: left !important;
+  margin-bottom: 0.5em;
+}
+
+.custom-title-slide .author-name,
+.custom-title-slide .seminar-name {
+  font-weight: bold;
+}
+
+.custom-title-slide .lab-link a {
+  color: #14548C;
+  text-decoration: none;
+}
+
+.custom-title-slide .author-lab {
+  margin-top: 0.5em;
+  font-size: 1em;
+}
+
+.custom-title-slide .seminar-date {
+  font-size: 1em;
+}
+
+.reveal h2 {
+  color: #14548C;
+  font-size: 2em;
+  border-bottom: 2px solid #9BBFB2; /* Adds a nice underline */
+  text-transform: uppercase;
+}
+
+/* Sub-headings (Level 3) */
+.reveal h3 {
+  color: #11468C;
+  font-size: 1m;
+  margin-top: 20px;
+}
+
+.reveal p {
+    font-size: 1em;
+}
+
+.smaller {
+    font-size: 80%;
+    color: #4657b6;
+}
+
+/* Shrink a dense content slide without recoloring it (unlike .smaller) */
+.reveal .compact {
+  font-size: 75%;
+}
+
+.reveal section img {
+  display: block;
+  margin: 0 auto;
+}
+
+.references {
+  font-size: 0.55em;
+  line-height: 1.4;
+}
+
+/* ---- 20261212 additions ---- */
+
+/* One-sentence takeaway under a figure */
+.reveal .message {
+  font-size: 0.95em;
+  text-align: left;
+  margin-top: 0.3em;
+  color: #1F2937;
+}
+
+/* Figure attribution, small and quiet, directly under the message */
+.reveal .credit {
+  font-size: 0.42em;
+  color: #6B7280;
+  text-align: center;
+  margin-top: 0.2em;
+}
+.reveal .credit a { color: #6B7280; }
+
+.reveal pre code {
+  font-size: 0.7em;
+  line-height: 1.35;
+}
+
+.reveal .takeaway {
+  font-size: 1.15em;
+  line-height: 1.5;
+}
+
+.paper-reference {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  line-height: 1.3;
+}
