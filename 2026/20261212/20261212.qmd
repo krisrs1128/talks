@@ -372,13 +372,6 @@ depended on their spatial context.
 
 ---
 
-### Data Preparation
-
-- Removed spots with fewer than 20 counts total or 10 expressed genes
-- Cropped to a window of 30,000 bins with clear tumor and immune components
-- Filtered to genes expressed in at least 5% of cropped bins (1232 total)
-
----
 
 ### Spatial domains
 
@@ -456,5 +449,13 @@ To simulate the null, we use the scDesigner package, which
 
 It uses (and outputs) data structures already widely adopted in the scverse
 software ecosystem.
+
+---
+
+### Data Preparation
+
+- Removed spots with fewer than 20 counts total or 10 expressed genes
+- Cropped to a window of 30,000 bins with clear tumor and immune components
+- Filtered to genes expressed in at least 5% of cropped bins (1232 total)
 
 ---

@@ -536,14 +536,6 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 <p>They found immune populations whose expression may either suppress or exacerbate tumor proliferation and that functions carried out by specific cell types depended on their spatial context.</p>
 
 <img data-src="figures/s17_crc_celltypes.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="data-preparation" class="slide level3">
-<h3>Data Preparation</h3>
-<ul>
-<li>Removed spots with fewer than 20 counts total or 10 expressed genes</li>
-<li>Cropped to a window of 30,000 bins with clear tumor and immune components</li>
-<li>Filtered to genes expressed in at least 5% of cropped bins (1232 total)</li>
-</ul>
-</section>
 <section id="spatial-domains" class="slide level3">
 <h3>Spatial domains</h3>
 <p>At high resolution, we may be sensitive to spatial clusters with more specific expression profiles, but it might be harder to identify genes that are enriched in those niches.</p>
@@ -606,6 +598,14 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 <li>Includes helpers for constructing design matrices, like Gaussian Process or Thin Plate Spline bases for spatial data</li>
 </ul>
 <p>It uses (and outputs) data structures already widely adopted in the scverse software ecosystem.</p>
+</section>
+<section id="data-preparation" class="slide level3">
+<h3>Data Preparation</h3>
+<ul>
+<li>Removed spots with fewer than 20 counts total or 10 expressed genes</li>
+<li>Cropped to a window of 30,000 bins with clear tumor and immune components</li>
+<li>Filtered to genes expressed in at least 5% of cropped bins (1232 total)</li>
+</ul>
 </section>
 <section class="slide level3 smaller scrollable" id="references">
 
