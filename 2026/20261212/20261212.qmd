@@ -29,7 +29,7 @@ format:
 
 > Song, D., Chen, S., Lee, C., Wang, C., Liu, P., Yang, Y., Li, K., Cen, Y., Yan, G., Wang, Q., Ge, X., Wang, W., Wen, T., Shams, D., Sankaran, K., Konstantinides, N., Li, W., & Li, J. J. (2026). Synthetic control enables reliable cluster validation and marker discovery in omics data: From single-cell and spatial to population-scale.
 
-1. scDesigner: A simulation package made for ClusterDE's synthetic null.
+2. scDesigner: A simulation package made for ClusterDE's synthetic null.
 
  >  https://github.com/krisrs1128/scDesigner/
 
