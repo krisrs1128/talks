@@ -311,7 +311,7 @@
 </section>
 <section id="test-statistics" class="slide level3">
 <h3>Test Statistics</h3>
-<p>Let <span class="math inline">\(X\in\mathbb R^{N\times G}\)</span> be a cell-by-gene expression expression matrix. If we cluster and test the difference in gene <span class="math inline">\(g\)</span>’s expression, we could measure,</p>
+<p>Let <span class="math inline">\(X\in\mathbb R^{N\times G}\)</span> be a cell-by-gene expression matrix. If we cluster and test the difference in gene <span class="math inline">\(g\)</span>’s expression, we could measure,</p>
 <p><span class="math display">\[
 s_g(X)=-\log p_g(X).
 \]</span></p>
@@ -459,7 +459,7 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 </section>
 <section id="fdr-estimation-2" class="slide level3">
 <h3>FDR Estimation</h3>
-<p>For a target FDR <span class="math inline">\(q\)</span>, pick the smallest (most liberal) threshold with where the estimated false discovery proportion is controlled,</p>
+<p>For a target FDR <span class="math inline">\(q\)</span>, pick the smallest (most liberal) threshold where the estimated false discovery proportion is controlled,</p>
 <p><span class="math display">\[
 \begin{align*}
    t_* &amp;= \min\Big\{t\in T:\ \frac{1+|L(t)|}{|R(t)|\vee 1}\le q\Big\} \\
@@ -471,8 +471,8 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 <h3>Synthetic Null Simulation</h3>
 <p>To simulate the null, we use the scDesigner package, which</p>
 <ul>
-<li>Presents a unified interface to likelihoods relevant to omics data, like the negative binomial and truncated zero-inflated gaussian</li>
-<li>Includes helpers for constructing design matries, like Gaussian Process or Thin Plate Spline bases for spatial data</li>
+<li>Presents a unified interface to likelihoods relevant to omics data, like the negative binomial and truncated zero-inflated Gaussian</li>
+<li>Includes helpers for constructing design matrices, like Gaussian Process or Thin Plate Spline bases for spatial data</li>
 </ul>
 <p>It uses (and outputs) data structures already widely adopted in the scverse software ecosystem.</p>
 </section>
@@ -569,7 +569,7 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 <h3>Naive Selected Genes</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/s24_naive_only_genes.png." class="quarto-figure quarto-figure-center" height="430"></p>
+<p><img data-src="figures/s24_naive_only_genes.png" class="quarto-figure quarto-figure-center" height="430"></p>
 </figure>
 </div>
 <p>These are four randomly chosen significant genes from the baseline approach. It allows many more very sparse genes to pass through, which can make follow-up challenging.</p>
