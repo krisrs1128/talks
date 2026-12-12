@@ -232,20 +232,35 @@
     </div>
   </div>
 </section>
+<section id="topics" class="slide level3">
+<h3>Topics</h3>
+<ol type="1">
+<li>ClusterDE: An algorithm for testing differences in spatial domains.</li>
+</ol>
+<blockquote>
+<p>Song, D., Chen, S., Lee, C., Wang, C., Liu, P., Yang, Y., Li, K., Cen, Y., Yan, G., Wang, Q., Ge, X., Wang, W., Wen, T., Shams, D., Sankaran, K., Konstantinides, N., Li, W., &amp; Li, J. J. (2026). Synthetic control enables reliable cluster validation and marker discovery in omics data: From single-cell and spatial to population-scale.</p>
+</blockquote>
+<ol type="1">
+<li>scDesigner: A simulation package made for ClusterDE’s synthetic null.</li>
+</ol>
+<blockquote>
+<p>https://github.com/krisrs1128/scDesigner/</p>
+</blockquote>
+</section>
 <section id="spatial-biology" class="slide level3">
 <h3>Spatial Biology</h3>
 <div class="columns">
-<div class="column" style="width:30%;">
+<div class="column" style="width:35%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/s02_hooke_cork.png"></p>
+<p><img data-src="figures/s02_hooke_cork.png" height="360"></p>
 <figcaption>One of the first clues that living things are made from cells <span class="citation" data-cites="hooke1665">(<a href="#/references" role="doc-biblioref" onclick="">Hooke 1665</a>)</span>.</figcaption>
 </figure>
 </div>
-</div><div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-center">
+</div><div class="column" style="width:65%;">
+<div class="quarto-figure quarto-figure-right">
 <figure>
-<p><img data-src="figures/ella_spatial.png"></p>
+<p><img data-src="figures/ella_spatial.png" height="360"></p>
 <figcaption>Spatially-varying gene expression patterns in liver cells <span class="citation" data-cites="Wang2025">(<a href="#/references" role="doc-biblioref" onclick="">Wang and Zhou 2025</a>)</span>.</figcaption>
 </figure>
 </div>
@@ -270,7 +285,7 @@
 </section>
 <section id="detecting-spatial-marker-genes" class="slide level3">
 <h3>Detecting Spatial Marker Genes</h3>
-<p>A practical task that many biologists are interested in is,</p>
+<p>A practical task that many biologists are interested in is <span class="citation" data-cites="Cai2026">(<a href="#/references" role="doc-biblioref" onclick="">Cai et al. 2026</a>)</span>,</p>
 <ul>
 <li>Identify the spatial regions with shared gene expression patterns.</li>
 <li>Look for those genes that are differentially expressed between them.</li>
@@ -300,9 +315,17 @@
 <h2>Approach</h2>
 
 </section>
+<section id="null-hypothesis" class="slide level3">
+<h3>Null Hypothesis</h3>
+<p>Let <span class="math inline">\(C_n\)</span> be the data-dependent cluster assignment for cell <span class="math inline">\(n\)</span>. In either the count or the spatial case, the goal is to test,</p>
+<p><span class="math display">\[
+H_{0g}:\ \mu_g^{(C_n=0)}=\mu_g^{(C_n=1)}
+\]</span></p>
+<p>across genes <span class="math inline">\(g\)</span>.</p>
+</section>
 <section id="clusterde" class="slide level3">
 <h3>ClusterDE</h3>
-<p>The solution proposed in ClusterDE is to ,</p>
+<p>The solution proposed in ClusterDE is to,</p>
 <ol type="1">
 <li><p>Apply the full clustering and differential testing workflow to a synthetic null control.</p></li>
 <li><p>Use the associated scores can be used to calibrate the selection threshold.</p></li>
@@ -329,7 +352,7 @@ s_g(X)=-\log p_g(X).
 <p><span class="math display">\[
 D_g=s_g(X)-s_g(X^0).
 \]</span></p>
-<p>to detect genes whose expression between-cluster differences can’t be explained by selection bias in a one-cluster null.</p></li>
+<p>to detect genes whose expression between-cluster differences can’t be explained by selection bias alone.</p></li>
 </ol>
 </div><div class="column" style="width:38%;">
 <div class="quarto-figure quarto-figure-center">
@@ -356,12 +379,11 @@ D_g=s_g(X)-s_g(X^0).
 </figure>
 </div>
 </div><div class="column" style="width:55%;">
-<p>Compare each gene’s score on the real data, <span class="math inline">\(s_g(X)\)</span>, with its score on the synthetic null, <span class="math inline">\(s_g(X^0)\)</span>.</p>
+<p>Compare each gene’s score on the real data <span class="math inline">\(s_g(X)\)</span> with its score on the synthetic null <span class="math inline">\(s_g(X^0)\)</span>.</p>
 <ul>
-<li>Null genes score similarly in both, so they scatter around the diagonal.</li>
-<li>True markers score higher on the real data, so they sit above it.</li>
+<li>Null genes will lie along the diagonal</li>
+<li>True marker genes will lie above the diagonal.</li>
 </ul>
-<p><span class="math inline">\(D_g\)</span> is the vertical distance from the diagonal.</p>
 </div></div>
 </section>
 <section id="null-model-transcriptomic-assays" class="slide level3 compact">
@@ -419,15 +441,7 @@ X_{ng}\sim \mathrm{NB}(\mu_{ng},\varphi_g) \\
 </figure>
 </div>
 </div></div>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>We control the complexity, but this is admittedly heuristic.</p></li></ol></aside></section>
-<section id="null-model-transcriptomic-assays-1" class="slide level3">
-<h3>Null Model: Transcriptomic Assays</h3>
-<p>Let <span class="math inline">\(C_n\)</span> be the data-dependent cluster assignment for cell <span class="math inline">\(n\)</span>. In either the count or the spatial case, the goal is to test,</p>
-<p><span class="math display">\[
-H_{0g}:\ \mu_g^{(C_n=0)}=\mu_g^{(C_n=1)}
-\]</span></p>
-<p>across genes <span class="math inline">\(g\)</span>. Under this null, and <span class="math inline">\(P_0\)</span> is correctly modeled, then<sup>1</sup> <span class="math inline">\(D_g\)</span> is symmetric around 0.</p>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>Remember <span class="math inline">\(D_g = s_{g}(X) - s_{g}(X^0)\)</span></p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>We have to control the complexity to avoid fitting sharp jumps, but this is admittedly heuristic.</p></li></ol></aside></section>
 <section id="fdr-estimation" class="slide level3">
 <h3>FDR Estimation</h3>
 <p>For <span class="math inline">\(t&gt;0\)</span>, set</p>
@@ -466,15 +480,6 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
    S&amp;=R(t_*).
 \end{align*}
 \]</span></p>
-</section>
-<section id="synthetic-null-simulation" class="slide level3">
-<h3>Synthetic Null Simulation</h3>
-<p>To simulate the null, we use the scDesigner package, which</p>
-<ul>
-<li>Presents a unified interface to likelihoods relevant to omics data, like the negative binomial and truncated zero-inflated Gaussian</li>
-<li>Includes helpers for constructing design matrices, like Gaussian Process or Thin Plate Spline bases for spatial data</li>
-</ul>
-<p>It uses (and outputs) data structures already widely adopted in the scverse software ecosystem.</p>
 </section>
 <section id="intuition" class="slide level3">
 <h3>Intuition</h3>
@@ -534,11 +539,9 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 <section id="data-preparation" class="slide level3">
 <h3>Data Preparation</h3>
 <ul>
-<li>Start with the P2CRC section at 8 µm resolution.</li>
-<li>Keep bins with at least 20 counts and 10 expressed genes: 512,845 bins.</li>
-<li>Crop 30,000 bins around the shifted tissue center.</li>
-<li>Keep genes expressed in at least 5% of cropped bins: 1,232 genes.</li>
-<li>Combine expression neighbors (30 PCs, 15 neighbors) with spatial KNN neighbors in micrometer coordinates.</li>
+<li>Removed spots with fewer than 20 counts total or 10 expressed genes</li>
+<li>Cropped to a window of 30,000 bins with clear tumor and immune components</li>
+<li>Filtered to genes expressed in at least 5% of cropped bins (1232 total)</li>
 </ul>
 </section>
 <section id="spatial-domains" class="slide level3">
@@ -580,6 +583,7 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 <div class="column" style="width:70%;">
 <ul>
 <li>Contact: ksankaran@wisc.edu</li>
+<li>Collaborators: Yiwen Yang, Qingyang Wang, Jingyi Jessica Li, Andres Colubri</li>
 <li>Lab Members: Yuliang Peng, Langtian Ma, Cameron Jones, Jiaxin Ye, Helena Huang, Jiarui Gong</li>
 <li>Funding: NIGMS R01GM152744, NIAID R01AI184095, Gates INV-072185, NIH R01HG014687</li>
 </ul>
@@ -591,12 +595,27 @@ R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
 </div>
 </div></div>
 </section>
-<section id="references" class="slide level3 smaller scrollable">
+<section id="references" class="slide level3 smaller">
 <h3>References</h3>
+</section>
+<section id="synthetic-null-simulation" class="slide level3">
+<h3>Synthetic Null Simulation</h3>
+<p>To simulate the null, we use the scDesigner package, which</p>
+<ul>
+<li>Presents a unified interface to likelihoods relevant to omics data, like the negative binomial and truncated zero-inflated Gaussian</li>
+<li>Includes helpers for constructing design matrices, like Gaussian Process or Thin Plate Spline bases for spatial data</li>
+</ul>
+<p>It uses (and outputs) data structures already widely adopted in the scverse software ecosystem.</p>
+</section>
+<section class="slide level3 smaller scrollable" id="references">
+
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-xenium" class="csl-entry" role="listitem">
 10X Genomics. 2026. <a href="https://www.10xgenomics.com/platforms/xenium" class="uri">Https://www.10xgenomics.com/platforms/xenium</a>.
+</div>
+<div id="ref-Cai2026" class="csl-entry" role="listitem">
+Cai, Peiying, Mark D. Robinson, and Simone Tiberi. 2026. <span>“<span>DESpace2</span>: Detection of Differential Spatial Patterns in Spatial Omics Data.”</span> <em>Bioinformatics</em> 42 (Supplement_2): btag450. <a href="https://doi.org/10.1093/bioinformatics/btag450">https://doi.org/10.1093/bioinformatics/btag450</a>.
 </div>
 <div id="ref-JMLR:v24:22-0371" class="csl-entry" role="listitem">
 Chen, Yiqun T., and Daniela M. Witten. 2023. <span>“Selective Inference for k-Means Clustering.”</span> <em>Journal of Machine Learning Research</em> 24 (152): 1–41. <a href="http://jmlr.org/papers/v24/22-0371.html">http://jmlr.org/papers/v24/22-0371.html</a>.
