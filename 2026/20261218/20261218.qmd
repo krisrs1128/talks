@@ -65,15 +65,17 @@ There's only so much we can show in a single view.
 
 ---
 
-## Tools for Thought
+### Tools for Thought
 
-1. The ultimate purpose of statistics is to improve the quality of our thinking
-about data.
+1. The purpose of statistics is to improve the quality of our thinking about
+data. Depending on how we work with the data,
 
-   - Subtle patterns can be easy to miss.
-   - Visible patterns may be technical artifacts.
+   - Subtle patterns can be more vs. less visible.
+   - Dead ends can be more vs. less easily ruled out.
 
-1. Statistics gives conceptual and computational tools for exploring data,
+\medspace
+
+2. Statistics gives the conceptual and computational tools for exploring data,
 checking assumptions, and asking precise questions.
 
 ---
