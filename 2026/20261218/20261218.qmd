@@ -68,15 +68,16 @@ There's only so much we can show in a single view.
 ### Tools for Thought
 
 1. The purpose of statistics is to improve the quality of our thinking about
-data. Depending on how we work with the data,
-
-   - Subtle patterns can be more vs. less visible.
-   - Dead ends can be more vs. less easily ruled out.
+data.
 
 \medspace
 
-2. Statistics gives the conceptual and computational tools for exploring data,
-checking assumptions, and asking precise questions.
+2. Statistics gives tools for exploring data, checking assumptions, and asking
+precise questions. Depending on the design of these tools,
+
+   - Subtle effects can be more vs. less visible.
+   - We might be more easily led astray by spurious patterns.
+
 
 ---
 
@@ -137,7 +138,7 @@ makes it difficult to study rarer taxa.
 ![](figures/qiime_barplot.png){width=900}
 
 ::: {.smaller}
-Figure from the [Qiime2 documentation](https://view.qiime2.org/visualization/?src=https://docs.qiime2.org/2024.2/data/tutorials/moving-pictures/taxa-bar-plots.qzv) [@Bolyen2019].
+Figure from the [Qiime2 documentation](https://view.rachis.org/visualization/?src=https://moving-pictures-tutorial.readthedocs.io/en/2026.10/data/moving-pictures/taxa-bar-plots.qzv) [@Bolyen2019].
 :::
 
 ---
@@ -195,6 +196,10 @@ like this COVID-19 immunology data from @Su2020.
 We can embed these visualizations into quarto documents.
 
 ![](figures/phylobar-quarto.png)
+
+---
+
+![](figures/phylobar-bioconductor.png)
 
 ---
 
@@ -477,128 +482,21 @@ Sankaran, K., Kodikara, S., Li, J. J., & Cao, K.-A. L. (2024). Semisynthetic sim
 
 ---
 
-### An Early Simulation Study
-
-The supplement to [@Fukuyama2017] considers some experimental
-design questions,
-
-> [We] discussed the motivation behind dividing each subject into treatment and
-control timepoints, rather than allocating separate study subjects as
-controls...  To quantitatively characterize the impact of this choice, we
-performed this simulation experiment...
-
-::: {style="text-align: center;"}
-<img src="figures/multidomain_title.png" width=630/>
-:::
-
----
-
-How do internal and external controls compare in longitudinal microbiome
-analysis?
-
-- Rows: Increasing subject-to-subject variability.
-- Columns: Increasing perturbation effect size.
-
-::: {style="text-align: center;"}
-<img src="figures/multidomain_simulation.png" width=1200/>
-:::
-
----
-
 ### Why Simulate?
 
-Simulations underlie the skills microbiome statisticians must master
-[@Sankaran2023; @Sankaran2024-gb]. They help us to...
-
+Simulation provides ground truth that can help make important decisions in a
+data analysis [@Sankaran2023; @Sankaran2024-gb].
 <br/>
 
 <img class="inline-icon" src="figures/noun-labs-99456.png" width="40" alt=""/> **Design experiments** that have high power to detect subtle signals.
 
-<img class="inline-icon" src="figures/noun-benchmark-7569457.png" width="40" alt=""/> **Benchmark methods** and identify gaps in the literature.
+<img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""/> **Articulate hypotheses** that are hard to express mathematically.
 
-<img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""/> **Check conclusions** that might be sensitive to technical processing.
+<img class="inline-icon" src="figures/noun-benchmark-7569457.png" width="40" alt=""/> **Benchmark methods** and identify gaps in the literature.
 
 <br/>
 It's worthwhile to treat simulation design with the same formality as methods
 development.
-
----
-
-### Semisynthetic Data
-
-Recent simualtors can leverage public data resources, like
-[@Pasolli2017AccessibleCM; @Muller2022; @microbiomedatasets].
-
-* **Semisynthetic Data**: The output from a simulator that has been designed to mimic external, template data.
-* **Template Data**: Previously gathered experimental data that can be used to train a simulator.
-
-::: {style="text-align: center;"}
-<img src="figures/template_defn.png" width=665/>
-:::
-
----
-
-### Existing Interfaces
-
-This is from the [`splatter` introductory vignette](https://bioconductor.org/packages/devel/bioc/vignettes/splatter/inst/doc/splatter.html#2_Quickstart) [@Zappia2017SplatterSO].
-It has a thoughtfully designed interface and has been used to critique
-microbiome studies [@githubGitHubGtonkinhillTCGA_analysis].
-
-```{r, eval = FALSE, echo = TRUE}
-params <- setParams(params, mean.shape = 0.5, de.prob = 0.2)
-params
-#> A Params object of class SplatParams
-#> Parameters can be (estimable) or [not estimable], 'Default' or  'NOT DEFAULT'
-#> Secondary parameters are usually set during simulation
-#>
-#> Global:
-#> (GENES)  (Cells)   [SEED]
-#>    8000      100   694289
-#>
-#> 29 additional parameters
-#>
-#> Batches:
-#>     [Batches]  [Batch Cells]     [Location]        [Scale]       [Remove]
-#>             1            100            0.1            0.1          FALSE
-#>
-#> Mean:
-#>  (RATE)  (SHAPE)
-#>     0.5      0.5
-```
-
----
-
-### Existing Interfaces
-
-:::: {.columns}
-::: {.column width="50%"}
-Here is an example from [`scDesign3`](https://songdongyuan1994.github.io/scDesign3/docs/articles/scDesign3.html) [@Song2023scDesign3GR].
-This package has the most generally applicable statistical methodology.
-:::
-::: {.column width="50%"}
-```{r, eval = FALSE, echo = TRUE}
-example_simu <- scdesign3(
-    sce = example_sce,
-    assay_use = "counts",
-    celltype = "cell_type",
-    pseudotime = "pseudotime",
-    spatial = NULL,
-    other_covariates = NULL,
-    mu_formula = "s(pseudotime, k = 10, bs = 'cr')",
-    sigma_formula = "1", # If you want your dispersion also varies along pseudotime, use "s(pseudotime, k = 5, bs = 'cr')"
-    family_use = "nb",
-    n_cores = 2,
-    usebam = FALSE,
-    corr_formula = "1",
-    copula = "gaussian",
-    DT = TRUE,
-    pseudo_obs = FALSE,
-    return_model = FALSE,
-    nonzerovar = FALSE
-  )
-```
-:::
-::::
 
 ---
 
@@ -770,7 +668,219 @@ sim_joined <- join_pamona(sims)
 
 ---
 
-### Example: Microbiome Network Inference
+### Articulating Hypotheses: Spatial Domains
+
+The domain detection problem has attracted substantial interest in spatial omics
+[@Cai2026]. The goals are to,
+
+- Identify the spatial regions with shared gene expression patterns.
+- Look for those genes that are differentially expressed between them.
+
+![](figures/spatial_de_example.png)
+
+---
+
+### Selection Bias
+
+This procedure suffers from selection bias, which can be seen even in non-spatial data [@Gao2022; @JMLR:v24:22-0371].
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figures/s05_selection_bias_scatter.png){fig-align="center" height="440"}
+:::
+::: {.column width="50%"}
+![](figures/s05_pvalue_hist.png){fig-align="center" height="290"}
+:::
+::::
+
+---
+
+### ClusterDE Recipe
+
+We can run the entire workflow on a **synthetic null**, a simulated dataset where
+there is no signal by design.
+
+1. Cluster the synthetic null data.
+
+2. Test each feature's difference across clusters.
+
+3. Use the associated $p$-values to construct a null distribution.
+
+---
+
+### Test Statistics
+
+Let $X\in\mathbb R^{N\times G}$ be a cell-by-gene expression matrix.
+If we cluster and test the difference in gene $g$'s expression, we could
+measure,
+
+$$
+s_g(X)=-\log p_g(X).
+$$
+
+The usual $p$-value thresholds are not valid, but we still expect this to be
+larger if there is a real difference between clusters.
+
+---
+
+### Contrast Scores {.compact}
+
+:::: {.columns}
+::: {.column width="62%"}
+The ClusterDE method,
+
+1. Fits a null model $P_0$ to $X$ that forces all genes to belong to one
+cluster
+2. Draws a synthetic null $X^0$ from this model.
+
+3. Defines contrast scores,
+
+    $$
+    D_g=s_g(X)-s_g(X^0).
+    $$
+
+    to detect genes whose expression between-cluster differences can't be explained
+    by selection bias alone.
+:::
+::: {.column width="38%"}
+![Suppose the real data are two clusters.](figures/clusterde_sketches/observed_clusters.png){fig-align="center" height="230"}
+
+![We fit the best one-cluster null $P_0$ to the same data](figures/clusterde_sketches/fitted_null.png){fig-align="center" height="230"}
+:::
+::::
+
+---
+
+### Contrast Scores
+
+:::: {.columns}
+::: {.column width="45%"}
+![](figures/clusterde_sketches/score_comparison.png){fig-align="center" height="480"}
+:::
+::: {.column width="55%"}
+Compare each gene's score on the real data $s_g(X)$ with its score on the
+synthetic null $s_g(X^0)$.
+
+- Null genes will lie along the diagonal
+- True marker genes will lie above the diagonal.
+:::
+::::
+
+---
+
+### Null Model: Transcriptomic Assays {.compact}
+
+::::: {.columns}
+:::: {.column width="64%"}
+The procedure depends on the model $P_0$. For cell $n$ and gene $g$, we use,
+$$
+X_{ng}\sim \mathrm{NB}(\mu_g,\varphi_g)
+$$
+parameterized by
+$$
+\mathbb E[X_{ng}]=\mu_g \qquad
+\mathrm{Var}(X_{ng})=\mu_g+\varphi_g\mu_g^2 .
+$$
+
+For gene-gene dependence, we use a copula,
+
+$$
+z_n\overset{iid}{\sim}N_G(0,R),\qquad
+X_{ng}=F_g^{-1}\big(\Phi(z_{ng})\big).
+$$
+
+where $F_g$ is the $\mathrm{NB}(\mu_g,\varphi_g)$ CDF and $\Phi$ is the standard normal CDF.
+::::
+:::: {.column width="36%"}
+![A gene consistent with $P_0$.](figures/clusterde_sketches/transcriptomic_unimodal.png){fig-align="center" height="200"}
+
+![A gene that cannot be well-approximated by $P_0$](figures/clusterde_sketches/transcriptomic_bimodal.png){fig-align="center" height="240"}
+::::
+:::::
+
+---
+
+### Null Model: Spatial Data {.compact}
+
+Let $s_n=(x_n,y_n)$ be the location of cell $n$ and model,
+
+$$
+X_{ng}\sim \mathrm{NB}(\mu_{ng},\varphi_g) \\
+\log\mu_{ng}=\beta_g+f_g(s_n),
+$$
+
+where $f_g$ is smooth^[We have to control the complexity to avoid fitting sharp jumps, but this is admittedly heuristic.] (e.g., a
+Gaussian process or thin plate spline). We again use a copula to model gene-gene
+dependence.
+
+::: {.columns}
+::: {.column width="50%"}
+![The null allows for smooth spatial variation.](figures/clusterde_sketches/spatial_smooth.png){fig-align="center" height="210"}
+:::
+::: {.column width="50%"}
+![A sharp boundary suggests a true spatial cluster ("domain").](figures/clusterde_sketches/spatial_boundary.png){fig-align="center" height="210"}
+:::
+:::
+
+
+---
+
+### FDR Estimation
+
+For $t>0$, set
+
+$$
+R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
+$$
+
+:::: {.columns}
+::: {.column width="45%"}
+$R(t)$ are the set of rejected genes. Under symmetry of the null, we can
+estimate the number of false discoveries using the tail area $|L(t)|$.
+:::
+::: {.column width="55%"}
+![Null genes (black), real signal (blue)](figures/clusterde_sketches/contrast_tails.png){fig-align="center" height="300"}
+:::
+::::
+
+---
+
+### FDR Estimation
+
+![](figures/clusterde_sketches/fdr_tail_ratio.png){fig-align="center" height="400"}
+
+::: {.message}
+By symmetry, $L(t)$ can be used to estimate the (unobserved) false discoveries in $R(t)$.
+:::
+
+---
+
+### FDR Estimation
+
+For a target FDR $q$, pick the smallest (most liberal) threshold where the
+estimated false discovery proportion is controlled,
+
+$$
+\begin{align*}
+   t_* &= \min\Big\{t\in T:\ \frac{1+|L(t)|}{|R(t)|\vee 1}\le q\Big\} \\
+   S&=R(t_*).
+\end{align*}
+$$
+
+---
+
+### Intuition
+
+With this spatial null, ClusterDE null filters out genes with smooth variation
+across boundaries. This helps us concentrate on more promising follow-up
+experiments.
+
+![](figures/clusterde_illustrate_spatial.png)
+
+---
+
+
+### Benchmarking: Microbiome Network Inference
 
 1. Benchmarking methods for microbiome network inference is challenging. We
 can't directly observe microbe-microbe interactions, which stands in the way of

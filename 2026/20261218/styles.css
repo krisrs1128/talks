@@ -48,11 +48,7 @@
   font-weight: bold;
   margin-bottom: 0.2em;
 }
-.custom-title-slide .lab-link a {
-  color: #14548C;
-  text-decoration: none;
-  font-size: 1em;
-}
+
 .custom-title-slide .seminar-name {
   font-size: 1.1em;
   font-weight: bold;
@@ -86,6 +82,13 @@
 .custom-title-slide .seminar-date {
   font-size: 1em;
 }
+
+.custom-title-slide .talk-link a {
+  font-size: 1em;
+  color: #14548C;
+  text-decoration: none;
+}
+
 
 .reveal h2 {
   color: #14548C;

@@ -239,7 +239,7 @@
     <div class="title-slide-bottom-right">
       <div class="seminar-name">WID Seminar</div>
       <div class="seminar-date">2026-12-18</div>
-      <div class="lab-link"><a href="https://go.wisc.edu/9sx3lc">go.wisc.edu/9sx3lc</a></div>
+      <div class="talk-link"><a href="https://go.wisc.edu/9sx3lc">go.wisc.edu/9sx3lc</a></div>
     </div>
   </div>
 </section>
@@ -282,14 +282,14 @@
 
 <h3 id="tools-for-thought">Tools for Thought</h3>
 <ol type="1">
-<li><p>The purpose of statistics is to improve the quality of our thinking about data. Depending on how we work with the data,</p>
-<ul>
-<li>Subtle patterns can be more vs.&nbsp;less visible.</li>
-<li>Dead ends can be more vs.&nbsp;less easily ruled out.</li>
-</ul></li>
+<li>The purpose of statistics is to improve the quality of our thinking about data.</li>
 </ol>
 <ol start="2" type="1">
-<li>Statistics gives the conceptual and computational tools for exploring data, checking assumptions, and asking precise questions.</li>
+<li><p>Statistics gives tools for exploring data, checking assumptions, and asking precise questions. Depending on the design of these tools,</p>
+<ul>
+<li>Subtle effects can be more vs.&nbsp;less visible.</li>
+<li>We might be more easily led astray by spurious patterns.</li>
+</ul></li>
 </ol>
 </section>
 <section id="phylobar" class="slide level2">
@@ -327,7 +327,7 @@
 <p>The basic limitation is that they can only show so many colors at a time. This makes it difficult to study rarer taxa.</p>
 
 <img data-src="figures/qiime_barplot.png" width="900" class="r-stretch"><div class="smaller">
-<p>Figure from the <a href="https://view.qiime2.org/visualization/?src=https://docs.qiime2.org/2024.2/data/tutorials/moving-pictures/taxa-bar-plots.qzv">Qiime2 documentation</a> <span class="citation" data-cites="Bolyen2019">(<a href="" role="doc-biblioref" onclick="return false;">Bolyen et al. 2019</a>)</span>.</p>
+<p>Figure from the <a href="https://view.rachis.org/visualization/?src=https://moving-pictures-tutorial.readthedocs.io/en/2026.10/data/moving-pictures/taxa-bar-plots.qzv">Qiime2 documentation</a> <span class="citation" data-cites="Bolyen2019">(<a href="" role="doc-biblioref" onclick="return false;">Bolyen et al. 2019</a>)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -369,6 +369,10 @@
 <p>We can embed these visualizations into quarto documents.</p>
 
 <img data-src="figures/phylobar-quarto.png" class="r-stretch"></section>
+<section class="slide level2">
+
+
+<img data-src="figures/phylobar-bioconductor.png" class="r-stretch"></section>
 <section id="distortion-visualization" class="slide level2">
 <h2>Distortion Visualization</h2>
 <p><br> <br> <br> <br> <br> <br> <br></p>
@@ -528,103 +532,12 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 </section>
 <section class="slide level2">
 
-<h3 id="an-early-simulation-study">An Early Simulation Study</h3>
-<p>The supplement to <span class="citation" data-cites="Fukuyama2017">(<a href="" role="doc-biblioref" onclick="return false;">Fukuyama et al. 2017</a>)</span> considers some experimental design questions,</p>
-<blockquote>
-<p>[We] discussed the motivation behind dividing each subject into treatment and control timepoints, rather than allocating separate study subjects as controls… To quantitatively characterize the impact of this choice, we performed this simulation experiment…</p>
-</blockquote>
-<div style="text-align: center;">
-<p><img src="figures/multidomain_title.png" width="630/"></p>
-</div>
-</section>
-<section class="slide level2">
-
-<p>How do internal and external controls compare in longitudinal microbiome analysis?</p>
-<ul>
-<li>Rows: Increasing subject-to-subject variability.</li>
-<li>Columns: Increasing perturbation effect size.</li>
-</ul>
-<div style="text-align: center;">
-<p><img src="figures/multidomain_simulation.png" width="1200/"></p>
-</div>
-</section>
-<section class="slide level2">
-
 <h3 id="why-simulate">Why Simulate?</h3>
-<p>Simulations underlie the skills microbiome statisticians must master <span class="citation" data-cites="Sankaran2023 Sankaran2024-gb">(<a href="" role="doc-biblioref" onclick="return false;">Sankaran and Holmes 2023</a>; <a href="" role="doc-biblioref" onclick="return false;">Sankaran et al. 2024</a>)</span>. They help us to…</p>
-<p><br></p>
+<p>Simulation provides ground truth that can help make important decisions in a data analysis <span class="citation" data-cites="Sankaran2023 Sankaran2024-gb">(<a href="" role="doc-biblioref" onclick="return false;">Sankaran and Holmes 2023</a>; <a href="" role="doc-biblioref" onclick="return false;">Sankaran et al. 2024</a>)</span>. <br></p>
 <p><img class="inline-icon" src="figures/noun-labs-99456.png" width="40" alt=""> <strong>Design experiments</strong> that have high power to detect subtle signals.</p>
+<p><img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""> <strong>Articulate hypotheses</strong> that are hard to express mathematically.</p>
 <p><img class="inline-icon" src="figures/noun-benchmark-7569457.png" width="40" alt=""> <strong>Benchmark methods</strong> and identify gaps in the literature.</p>
-<p><img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""> <strong>Check conclusions</strong> that might be sensitive to technical processing.</p>
 <p><br> It’s worthwhile to treat simulation design with the same formality as methods development.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="semisynthetic-data-1">Semisynthetic Data</h3>
-<p>Recent simualtors can leverage public data resources, like <span class="citation" data-cites="Pasolli2017AccessibleCM Muller2022 microbiomedatasets">(<a href="" role="doc-biblioref" onclick="return false;">Pasolli et al. 2017</a>; <a href="" role="doc-biblioref" onclick="return false;">Muller et al. 2022</a>; <a href="" role="doc-biblioref" onclick="return false;">Ernst et al. 2021</a>)</span>.</p>
-<ul>
-<li><strong>Semisynthetic Data</strong>: The output from a simulator that has been designed to mimic external, template data.</li>
-<li><strong>Template Data</strong>: Previously gathered experimental data that can be used to train a simulator.</li>
-</ul>
-<div style="text-align: center;">
-<p><img src="figures/template_defn.png" width="665/"></p>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="existing-interfaces">Existing Interfaces</h3>
-<p>This is from the <a href="https://bioconductor.org/packages/devel/bioc/vignettes/splatter/inst/doc/splatter.html#2_Quickstart"><code>splatter</code> introductory vignette</a> <span class="citation" data-cites="Zappia2017SplatterSO">(<a href="" role="doc-biblioref" onclick="return false;">Zappia et al. 2017</a>)</span>. It has a thoughtfully designed interface and has been used to critique microbiome studies <span class="citation" data-cites="githubGitHubGtonkinhillTCGA_analysis">(<a href="" role="doc-biblioref" onclick="return false;">Tonkin-Hill 2023</a>)</span>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>params <span class="ot">&lt;-</span> <span class="fu">setParams</span>(params, <span class="at">mean.shape =</span> <span class="fl">0.5</span>, <span class="at">de.prob =</span> <span class="fl">0.2</span>)</span>
-<span id="cb1-2"><a href=""></a>params</span>
-<span id="cb1-3"><a href=""></a><span class="co">#&gt; A Params object of class SplatParams</span></span>
-<span id="cb1-4"><a href=""></a><span class="co">#&gt; Parameters can be (estimable) or [not estimable], 'Default' or  'NOT DEFAULT'</span></span>
-<span id="cb1-5"><a href=""></a><span class="co">#&gt; Secondary parameters are usually set during simulation</span></span>
-<span id="cb1-6"><a href=""></a><span class="co">#&gt;</span></span>
-<span id="cb1-7"><a href=""></a><span class="co">#&gt; Global:</span></span>
-<span id="cb1-8"><a href=""></a><span class="co">#&gt; (GENES)  (Cells)   [SEED]</span></span>
-<span id="cb1-9"><a href=""></a><span class="co">#&gt;    8000      100   694289</span></span>
-<span id="cb1-10"><a href=""></a><span class="co">#&gt;</span></span>
-<span id="cb1-11"><a href=""></a><span class="co">#&gt; 29 additional parameters</span></span>
-<span id="cb1-12"><a href=""></a><span class="co">#&gt;</span></span>
-<span id="cb1-13"><a href=""></a><span class="co">#&gt; Batches:</span></span>
-<span id="cb1-14"><a href=""></a><span class="co">#&gt;     [Batches]  [Batch Cells]     [Location]        [Scale]       [Remove]</span></span>
-<span id="cb1-15"><a href=""></a><span class="co">#&gt;             1            100            0.1            0.1          FALSE</span></span>
-<span id="cb1-16"><a href=""></a><span class="co">#&gt;</span></span>
-<span id="cb1-17"><a href=""></a><span class="co">#&gt; Mean:</span></span>
-<span id="cb1-18"><a href=""></a><span class="co">#&gt;  (RATE)  (SHAPE)</span></span>
-<span id="cb1-19"><a href=""></a><span class="co">#&gt;     0.5      0.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="existing-interfaces-1">Existing Interfaces</h3>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>Here is an example from <a href="https://songdongyuan1994.github.io/scDesign3/docs/articles/scDesign3.html"><code>scDesign3</code></a> <span class="citation" data-cites="Song2023scDesign3GR">(<a href="" role="doc-biblioref" onclick="return false;">Song et al. 2023</a>)</span>. This package has the most generally applicable statistical methodology.</p>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>example_simu <span class="ot">&lt;-</span> <span class="fu">scdesign3</span>(</span>
-<span id="cb2-2"><a href=""></a>    <span class="at">sce =</span> example_sce,</span>
-<span id="cb2-3"><a href=""></a>    <span class="at">assay_use =</span> <span class="st">"counts"</span>,</span>
-<span id="cb2-4"><a href=""></a>    <span class="at">celltype =</span> <span class="st">"cell_type"</span>,</span>
-<span id="cb2-5"><a href=""></a>    <span class="at">pseudotime =</span> <span class="st">"pseudotime"</span>,</span>
-<span id="cb2-6"><a href=""></a>    <span class="at">spatial =</span> <span class="cn">NULL</span>,</span>
-<span id="cb2-7"><a href=""></a>    <span class="at">other_covariates =</span> <span class="cn">NULL</span>,</span>
-<span id="cb2-8"><a href=""></a>    <span class="at">mu_formula =</span> <span class="st">"s(pseudotime, k = 10, bs = 'cr')"</span>,</span>
-<span id="cb2-9"><a href=""></a>    <span class="at">sigma_formula =</span> <span class="st">"1"</span>, <span class="co"># If you want your dispersion also varies along pseudotime, use "s(pseudotime, k = 5, bs = 'cr')"</span></span>
-<span id="cb2-10"><a href=""></a>    <span class="at">family_use =</span> <span class="st">"nb"</span>,</span>
-<span id="cb2-11"><a href=""></a>    <span class="at">n_cores =</span> <span class="dv">2</span>,</span>
-<span id="cb2-12"><a href=""></a>    <span class="at">usebam =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-13"><a href=""></a>    <span class="at">corr_formula =</span> <span class="st">"1"</span>,</span>
-<span id="cb2-14"><a href=""></a>    <span class="at">copula =</span> <span class="st">"gaussian"</span>,</span>
-<span id="cb2-15"><a href=""></a>    <span class="at">DT =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb2-16"><a href=""></a>    <span class="at">pseudo_obs =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-17"><a href=""></a>    <span class="at">return_model =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-18"><a href=""></a>    <span class="at">nonzerovar =</span> <span class="cn">FALSE</span></span>
-<span id="cb2-19"><a href=""></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div></div>
 </section>
 <section class="slide level2">
 
@@ -710,10 +623,10 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <h3 id="verbs-join">Verbs: <span style="color:#025E73">Join</span></h3>
 <p>We should make it possible to combine simulators like Lego blocks.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>experiments <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">methylation =</span> SCGEMMETH_sce, <span class="at">rna =</span> SCGEMRNA_sce)</span>
-<span id="cb3-2"><a href=""></a>families <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="sc">~</span> <span class="fu">BI</span>(), <span class="sc">~</span> <span class="fu">GaussianLSS</span>())</span>
-<span id="cb3-3"><a href=""></a>sims <span class="ot">&lt;-</span> experiments <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href=""></a>  <span class="fu">map2</span>(families, \(x, y) <span class="fu">setup_simulator</span>(x, <span class="sc">~</span> cell_type, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>experiments <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">methylation =</span> SCGEMMETH_sce, <span class="at">rna =</span> SCGEMRNA_sce)</span>
+<span id="cb1-2"><a href=""></a>families <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="sc">~</span> <span class="fu">BI</span>(), <span class="sc">~</span> <span class="fu">GaussianLSS</span>())</span>
+<span id="cb1-3"><a href=""></a>sims <span class="ot">&lt;-</span> experiments <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a href=""></a>  <span class="fu">map2</span>(families, \(x, y) <span class="fu">setup_simulator</span>(x, <span class="sc">~</span> cell_type, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <img src="figures/simulator_join_motivation.png" class="r-stretch"></section>
@@ -722,8 +635,8 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <h3 id="verbs-join-copula">Verbs: <span style="color:#025E73">Join</span> (Copula)</h3>
 <p>One approach is to merge the list of marginal distributions and re-estimate the joint distribution.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>sim_joined <span class="ot">&lt;-</span> <span class="fu">map</span>(sims, estimate, <span class="at">nu =</span> <span class="fl">0.1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href=""></a>  <span class="fu">join_copula</span>(<span class="fu">copula_glasso</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>sim_joined <span class="ot">&lt;-</span> <span class="fu">map</span>(sims, estimate, <span class="at">nu =</span> <span class="fl">0.1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href=""></a>  <span class="fu">join_copula</span>(<span class="fu">copula_glasso</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This assumes that we have samples where all features are measured.</p>
 <div style="text-align: center;">
@@ -735,7 +648,7 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <h3 id="verbs-join-conditioning">Verbs: <span style="color:#025E73">Join</span> (Conditioning)</h3>
 <p>Alternatively, we can combine two simulators by conditioning them on shared latent structure.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a>sim_joined <span class="ot">&lt;-</span> <span class="fu">join_pamona</span>(sims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>sim_joined <span class="ot">&lt;-</span> <span class="fu">join_pamona</span>(sims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div style="text-align: center;">
 <p><img src="figures/simulator_join.png" width="1200/"></p>
@@ -743,7 +656,209 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 </section>
 <section class="slide level2">
 
-<h3 id="example-microbiome-network-inference">Example: Microbiome Network Inference</h3>
+<h3 id="articulating-hypotheses-spatial-domains">Articulating Hypotheses: Spatial Domains</h3>
+<p>The domain detection problem has attracted substantial interest in spatial omics <span class="citation" data-cites="Cai2026">(<a href="" role="doc-biblioref" onclick="return false;">Cai et al. 2026</a>)</span>. The goals are to,</p>
+<ul>
+<li>Identify the spatial regions with shared gene expression patterns.</li>
+<li>Look for those genes that are differentially expressed between them.</li>
+</ul>
+
+<img data-src="figures/spatial_de_example.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="selection-bias">Selection Bias</h3>
+<p>This procedure suffers from selection bias, which can be seen even in non-spatial data <span class="citation" data-cites="Gao2022 JMLR:v24:22-0371">(<a href="" role="doc-biblioref" onclick="return false;">Gao et al. 2022</a>; <a href="" role="doc-biblioref" onclick="return false;">Chen and Witten 2023</a>)</span>.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/s05_selection_bias_scatter.png" class="quarto-figure quarto-figure-center" height="440"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/s05_pvalue_hist.png" class="quarto-figure quarto-figure-center" height="290"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="clusterde-recipe">ClusterDE Recipe</h3>
+<p>We can run the entire workflow on a <strong>synthetic null</strong>, a simulated dataset where there is no signal by design.</p>
+<ol type="1">
+<li><p>Cluster the synthetic null data.</p></li>
+<li><p>Test each feature’s difference across clusters.</p></li>
+<li><p>Use the associated <span class="math inline">\(p\)</span>-values to construct a null distribution.</p></li>
+</ol>
+</section>
+<section class="slide level2">
+
+<h3 id="test-statistics">Test Statistics</h3>
+<p>Let <span class="math inline">\(X\in\mathbb R^{N\times G}\)</span> be a cell-by-gene expression matrix. If we cluster and test the difference in gene <span class="math inline">\(g\)</span>’s expression, we could measure,</p>
+<p><span class="math display">\[
+s_g(X)=-\log p_g(X).
+\]</span></p>
+<p>The usual <span class="math inline">\(p\)</span>-value thresholds are not valid, but we still expect this to be larger if there is a real difference between clusters.</p>
+</section>
+<section class="slide level2">
+
+<h3 class="compact" id="contrast-scores">Contrast Scores</h3>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p>The ClusterDE method,</p>
+<ol type="1">
+<li><p>Fits a null model <span class="math inline">\(P_0\)</span> to <span class="math inline">\(X\)</span> that forces all genes to belong to one cluster</p></li>
+<li><p>Draws a synthetic null <span class="math inline">\(X^0\)</span> from this model.</p></li>
+<li><p>Defines contrast scores,</p>
+<p><span class="math display">\[
+D_g=s_g(X)-s_g(X^0).
+\]</span></p>
+<p>to detect genes whose expression between-cluster differences can’t be explained by selection bias alone.</p></li>
+</ol>
+</div><div class="column" style="width:38%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/observed_clusters.png" height="230"></p>
+<figcaption>Suppose the real data are two clusters.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/fitted_null.png" height="230"></p>
+<figcaption>We fit the best one-cluster null <span class="math inline">\(P_0\)</span> to the same data</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="contrast-scores-1">Contrast Scores</h3>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/score_comparison.png" class="quarto-figure quarto-figure-center" height="480"></p>
+</figure>
+</div>
+</div><div class="column" style="width:55%;">
+<p>Compare each gene’s score on the real data <span class="math inline">\(s_g(X)\)</span> with its score on the synthetic null <span class="math inline">\(s_g(X^0)\)</span>.</p>
+<ul>
+<li>Null genes will lie along the diagonal</li>
+<li>True marker genes will lie above the diagonal.</li>
+</ul>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 class="compact" id="null-model-transcriptomic-assays">Null Model: Transcriptomic Assays</h3>
+<div class="columns">
+<div class="column" style="width:64%;">
+<p>The procedure depends on the model <span class="math inline">\(P_0\)</span>. For cell <span class="math inline">\(n\)</span> and gene <span class="math inline">\(g\)</span>, we use, <span class="math display">\[
+X_{ng}\sim \mathrm{NB}(\mu_g,\varphi_g)
+\]</span> parameterized by <span class="math display">\[
+\mathbb E[X_{ng}]=\mu_g \qquad
+\mathrm{Var}(X_{ng})=\mu_g+\varphi_g\mu_g^2 .
+\]</span></p>
+<p>For gene-gene dependence, we use a copula,</p>
+<p><span class="math display">\[
+z_n\overset{iid}{\sim}N_G(0,R),\qquad
+X_{ng}=F_g^{-1}\big(\Phi(z_{ng})\big).
+\]</span></p>
+<p>where <span class="math inline">\(F_g\)</span> is the <span class="math inline">\(\mathrm{NB}(\mu_g,\varphi_g)\)</span> CDF and <span class="math inline">\(\Phi\)</span> is the standard normal CDF.</p>
+</div><div class="column" style="width:36%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/transcriptomic_unimodal.png" height="200"></p>
+<figcaption>A gene consistent with <span class="math inline">\(P_0\)</span>.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/transcriptomic_bimodal.png" height="240"></p>
+<figcaption>A gene that cannot be well-approximated by <span class="math inline">\(P_0\)</span></figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 class="compact" id="null-model-spatial-data">Null Model: Spatial Data</h3>
+<p>Let <span class="math inline">\(s_n=(x_n,y_n)\)</span> be the location of cell <span class="math inline">\(n\)</span> and model,</p>
+<p><span class="math display">\[
+X_{ng}\sim \mathrm{NB}(\mu_{ng},\varphi_g) \\
+\log\mu_{ng}=\beta_g+f_g(s_n),
+\]</span></p>
+<p>where <span class="math inline">\(f_g\)</span> is smooth<sup>1</sup> (e.g., a Gaussian process or thin plate spline). We again use a copula to model gene-gene dependence.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/spatial_smooth.png" height="210"></p>
+<figcaption>The null allows for smooth spatial variation.</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/spatial_boundary.png" height="210"></p>
+<figcaption>A sharp boundary suggests a true spatial cluster (“domain”).</figcaption>
+</figure>
+</div>
+</div></div>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>We have to control the complexity to avoid fitting sharp jumps, but this is admittedly heuristic.</p></li></ol></aside></section>
+<section class="slide level2">
+
+<h3 id="fdr-estimation">FDR Estimation</h3>
+<p>For <span class="math inline">\(t&gt;0\)</span>, set</p>
+<p><span class="math display">\[
+R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math inline">\(R(t)\)</span> are the set of rejected genes. Under symmetry of the null, we can estimate the number of false discoveries using the tail area <span class="math inline">\(|L(t)|\)</span>.</p>
+</div><div class="column" style="width:55%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/contrast_tails.png" height="300"></p>
+<figcaption>Null genes (black), real signal (blue)</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="fdr-estimation-1">FDR Estimation</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/clusterde_sketches/fdr_tail_ratio.png" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+<div class="message">
+<p>By symmetry, <span class="math inline">\(L(t)\)</span> can be used to estimate the (unobserved) false discoveries in <span class="math inline">\(R(t)\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="fdr-estimation-2">FDR Estimation</h3>
+<p>For a target FDR <span class="math inline">\(q\)</span>, pick the smallest (most liberal) threshold where the estimated false discovery proportion is controlled,</p>
+<p><span class="math display">\[
+\begin{align*}
+   t_* &amp;= \min\Big\{t\in T:\ \frac{1+|L(t)|}{|R(t)|\vee 1}\le q\Big\} \\
+   S&amp;=R(t_*).
+\end{align*}
+\]</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="intuition">Intuition</h3>
+<p>With this spatial null, ClusterDE null filters out genes with smooth variation across boundaries. This helps us concentrate on more promising follow-up experiments.</p>
+
+<img data-src="figures/clusterde_illustrate_spatial.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="benchmarking-microbiome-network-inference">Benchmarking: Microbiome Network Inference</h3>
 <ol type="1">
 <li><p>Benchmarking methods for microbiome network inference is challenging. We can’t directly observe microbe-microbe interactions, which stands in the way of ground truth labeling.</p></li>
 <li><p>We use the following choices in the design of our simulation,</p>
@@ -899,11 +1014,14 @@ Barnett, David J. M., Ilja C. W. Arts, and John Penders. 2021. <span>“microViz
 <div id="ref-Bolyen2019" class="csl-entry" role="listitem">
 Bolyen, Evan, Jai Ram Rideout, Matthew R. Dillon, et al. 2019. <span>“Reproducible, Interactive, Scalable and Extensible Microbiome Data Science Using QIIME 2.”</span> <em>Nature Biotechnology</em> 37 (8): 852–57. <a href="https://doi.org/10.1038/s41587-019-0209-9">https://doi.org/10.1038/s41587-019-0209-9</a>.
 </div>
-<div id="ref-microbiomedatasets" class="csl-entry" role="listitem">
-Ernst, Felix G. M., Leo Lahti, and Sudarshan Shetty. 2021. <em>microbiomeDataSets</em>. Bioconductor.
+<div id="ref-Cai2026" class="csl-entry" role="listitem">
+Cai, Peiying, Mark D. Robinson, and Simone Tiberi. 2026. <span>“<span>DESpace2</span>: Detection of Differential Spatial Patterns in Spatial Omics Data.”</span> <em>Bioinformatics</em> 42 (Supplement_2): btag450. <a href="https://doi.org/10.1093/bioinformatics/btag450">https://doi.org/10.1093/bioinformatics/btag450</a>.
 </div>
-<div id="ref-Fukuyama2017" class="csl-entry" role="listitem">
-Fukuyama, Julia, Laurie Rumker, Kris Sankaran, et al. 2017. <span>“Multidomain Analyses of a Longitudinal Human Microbiome Intestinal Cleanout Perturbation Experiment.”</span> <em>PLOS Computational Biology</em> 13 (8): e1005706. <a href="https://doi.org/10.1371/journal.pcbi.1005706">https://doi.org/10.1371/journal.pcbi.1005706</a>.
+<div id="ref-JMLR:v24:22-0371" class="csl-entry" role="listitem">
+Chen, Yiqun T., and Daniela M. Witten. 2023. <span>“Selective Inference for k-Means Clustering.”</span> <em>Journal of Machine Learning Research</em> 24 (152): 1–41. <a href="http://jmlr.org/papers/v24/22-0371.html">http://jmlr.org/papers/v24/22-0371.html</a>.
+</div>
+<div id="ref-Gao2022" class="csl-entry" role="listitem">
+Gao, Lucy L., Jacob Bien, and Daniela Witten. 2022. <span>“Selective Inference for Hierarchical Clustering.”</span> <em>Journal of the American Statistical Association</em> 119 (545): 332–42. <a href="https://doi.org/10.1080/01621459.2022.2116331">https://doi.org/10.1080/01621459.2022.2116331</a>.
 </div>
 <div id="ref-Gihawi2023" class="csl-entry" role="listitem">
 Gihawi, Abraham, Yuchen Ge, Jennifer Lu, et al. 2023. <span>“Major Data Analysis Errors Invalidate Cancer Microbiome Findings.”</span> <em>mBio</em> 14 (5). <a href="https://doi.org/10.1128/mbio.01607-23">https://doi.org/10.1128/mbio.01607-23</a>.
@@ -926,15 +1044,15 @@ Kong, Geraldine, Kim-Anh Lê Cao, Louise M Judd, ShanShan Li, Thibault Renoir, a
 <div id="ref-Kozlov2024" class="csl-entry" role="listitem">
 Kozlov, Max. 2024. <span>“<span>‘All of Us’</span> Genetics Chart Stirs Unease over Controversial Depiction of Race.”</span> <em>Nature</em>, ahead of print, February. <a href="https://doi.org/10.1038/d41586-024-00568-w">https://doi.org/10.1038/d41586-024-00568-w</a>.
 </div>
-<div id="ref-Kuo2025" class="csl-entry" role="listitem">
-Kuo, Megan, Kim-Anh Lê Cao, Saritha Kodikara, Jiadong Mao, and Kris Sankaran. 2025. <em>Phylobar: An r Package for Multiresolution Compositional Barplots in Omics Studies</em>. November. <a href="https://doi.org/10.1101/2025.11.05.686662">https://doi.org/10.1101/2025.11.05.686662</a>.
-</div>
 </div>
 </section>
 <section class="slide level2">
 
 <h3>References (cont.)</h3>
 <div id="refs-2" class="references csl-bib-body" role="list">
+<div id="ref-Kuo2025" class="csl-entry" role="listitem">
+Kuo, Megan, Kim-Anh Lê Cao, Saritha Kodikara, Jiadong Mao, and Kris Sankaran. 2025. <em>Phylobar: An r Package for Multiresolution Compositional Barplots in Omics Studies</em>. November. <a href="https://doi.org/10.1101/2025.11.05.686662">https://doi.org/10.1101/2025.11.05.686662</a>.
+</div>
 <div id="ref-Kurtz2015-tf" class="csl-entry" role="listitem">
 Kurtz, Zachary D, Christian L Müller, Emily R Miraldi, Dan R Littman, Martin J Blaser, and Richard A Bonneau. 2015. <span>“Sparse and Compositionally Robust Inference of Microbial Ecological Networks.”</span> <em>PLoS Comput. Biol.</em> 11 (5): e1004226.
 </div>
@@ -950,17 +1068,11 @@ Liu, Zhexuan, Rong Ma, and Yiqiao Zhong. 2025. <span>“Assessing and Improving 
 <div id="ref-mecham2010supervised" class="csl-entry" role="listitem">
 Mecham, Brigham H, Peter S Nelson, and John D Storey. 2010. <span>“Supervised Normalization of Microarrays.”</span> <em>Bioinformatics</em> 26 (10): 1308–15.
 </div>
-<div id="ref-Muller2022" class="csl-entry" role="listitem">
-Muller, Efrat, Yadid M. Algavi, and Elhanan Borenstein. 2022. <span>“The Gut Microbiome-Metabolome Dataset Collection: A Curated Resource for Integrative Meta-Analysis.”</span> <em>Npj Biofilms and Microbiomes</em> 8 (1). <a href="https://doi.org/10.1038/s41522-022-00345-5">https://doi.org/10.1038/s41522-022-00345-5</a>.
-</div>
 <div id="ref-narayan2021assessing" class="csl-entry" role="listitem">
 Narayan, Ashwin, Bonnie Berger, and Hyunghoon Cho. 2021. <span>“Assessing Single-Cell Transcriptomic Variability Through Density-Preserving Data Visualization.”</span> <em>Nature Biotechnology</em> 39 (6): 765–74.
 </div>
 <div id="ref-retraction2024" class="csl-entry" role="listitem">
 Offord, Catherine. 2024. <span>“Journal Retracts Influential Cancer Microbiome Paper.”</span> <em>AAAS Articles DO Group</em>, ahead of print, June. <a href="https://doi.org/10.1126/science.z2xkuua">https://doi.org/10.1126/science.z2xkuua</a>.
-</div>
-<div id="ref-Pasolli2017AccessibleCM" class="csl-entry" role="listitem">
-Pasolli, Edoardo, Lucas Schiffer, Paolo Manghi, et al. 2017. <span>“Accessible, Curated Metagenomic Data Through ExperimentHub.”</span> <em>Nature Methods</em> 14: 1023–24. <a href="https://api.semanticscholar.org/CorpusID:3403081">https://api.semanticscholar.org/CorpusID:3403081</a>.
 </div>
 <div id="ref-Poore2020" class="csl-entry" role="listitem">
 Poore, Gregory D., Evguenia Kopylova, Qiyun Zhu, et al. 2020. <span>“RETRACTED ARTICLE: Microbiome Analyses of Blood and Tissues Suggest Cancer Diagnostic Approach.”</span> <em>Nature</em> 579 (7800): 567–74. <a href="https://doi.org/10.1038/s41586-020-2095-1">https://doi.org/10.1038/s41586-020-2095-1</a>.
@@ -971,15 +1083,15 @@ Sankaran, Kris, and Susan P. Holmes. 2023. <span>“Generative Models: An Interd
 <div id="ref-Sankaran2024-gb" class="csl-entry" role="listitem">
 Sankaran, Kris, Saritha Kodikara, Jingyi Jessica Li, and Kim-Anh Lê Cao. 2024. <span>“Semisynthetic Simulation for Microbiome Data Analysis.”</span> <em>Brief. Bioinform.</em> 26 (1).
 </div>
+<div id="ref-SepichPoore2023" class="csl-entry" role="listitem">
+Sepich-Poore, Gregory D., Evguenia Kopylova, Qiyun Zhu, et al. 2023. <em>Reply to: Caution Regarding the Specificities of Pan-Cancer Microbial Structure</em>. February. <a href="https://doi.org/10.1101/2023.02.10.528049">https://doi.org/10.1101/2023.02.10.528049</a>.
+</div>
 </div>
 </section>
 <section class="slide level2">
 
 <h3>References (cont.)</h3>
 <div id="refs-3" class="references csl-bib-body" role="list">
-<div id="ref-SepichPoore2023" class="csl-entry" role="listitem">
-Sepich-Poore, Gregory D., Evguenia Kopylova, Qiyun Zhu, et al. 2023. <em>Reply to: Caution Regarding the Specificities of Pan-Cancer Microbial Structure</em>. February. <a href="https://doi.org/10.1101/2023.02.10.528049">https://doi.org/10.1101/2023.02.10.528049</a>.
-</div>
 <div id="ref-SepichPoore2024" class="csl-entry" role="listitem">
 Sepich-Poore, Gregory D., Daniel McDonald, Evguenia Kopylova, et al. 2024. <span>“Robustness of Cancer Microbiome Signals over a Broad Range of Methodological Variation.”</span> <em>Oncogene</em> 43 (15): 1127–48. <a href="https://doi.org/10.1038/s41388-024-02974-w">https://doi.org/10.1038/s41388-024-02974-w</a>.
 </div>
@@ -998,11 +1110,9 @@ Venna, Jarkko, and Samuel Kaski. 2006. <span>“Local Multidimensional Scaling.�
 <div id="ref-xia2024statistical" class="csl-entry" role="listitem">
 Xia, Lucy, Christy Lee, and Jingyi Jessica Li. 2024. <span>“Statistical Method scDEED for Detecting Dubious 2D Single-Cell Embeddings and Optimizing t-SNE and UMAP Hyperparameters.”</span> <em>Nature Communications</em> 15 (1): 1753.
 </div>
-<div id="ref-Zappia2017SplatterSO" class="csl-entry" role="listitem">
-Zappia, Luke, Belinda Phipson, and Alicia Oshlack. 2017. <span>“Splatter: Simulation of Single-Cell RNA Sequencing Data.”</span> <em>Genome Biology</em> 18. <a href="https://api.semanticscholar.org/CorpusID:9332625">https://api.semanticscholar.org/CorpusID:9332625</a>.
-</div>
 </div>
 </section>
+
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
