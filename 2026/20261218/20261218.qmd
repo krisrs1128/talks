@@ -58,11 +58,10 @@ Figure from @heer2010crowdsourcing.
 
 1. The purpose of statistics is to improve the quality of our thinking about
 data.
+The field gives tools for exploring data, checking assumptions, and asking
+precise questions.
 
-\medspace
-
-2. Statistics gives tools for exploring data, checking assumptions, and asking
-precise questions. Depending on the design of these tools,
+1. Depending on the design of these tools,
 
    - Subtle effects can be more vs. less visible.
    - We might be more easily led astray by spurious patterns.
@@ -456,12 +455,11 @@ ggplot(kappa) +
 <br/>
 <br/>
 <br/>
-<br/>
 
 <span style="font-size: 36px">
 Sankaran, K., Kodikara, S., Li, J. J., & Cao, K.-A. L. (2024). Semisynthetic simulation for microbiome data analysis. Briefings in Bioinformatics, 26(1), bbaf051. doi:10.1093/bib/bbaf051
 
-Song, D., Chen, S., Lee, C., Wang, C., Liu, P., Yang, Y., Li, K., Cen, Y., Yan, G., Wang, Q., Ge, X., Wang, W., Wen, T., Shams, D., Sankaran, K., Konstantinides, N., Li, W., & Li, J. J. (2026). Synthetic control enables reliable cluster validation and marker discovery in omics data: From single-cell and spatial to population-scale.
+Song, D., Chen, S., Lee, C., Wang, C., Liu, P., Yang, Y., Li, K., Cen, Y., Yan, G., Wang, Q., Ge, X., Wang, W., Wen, T., Shams, D., Sankaran, K., Konstantinides, N., Li, W., & Li, J. J. (2026). Synthetic control enables reliable cluster validation and marker discovery in omics data: From single-cell and spatial to population-scale. doi:10.1101/2023.07.21.550107
 </span>
 
 ---
