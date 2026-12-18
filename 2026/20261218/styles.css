@@ -1,4 +1,142 @@
-/* Title slide custom layout */
+/* ------------------------------------------------------------------
+   Japanese minimal experiment
+   - white field, sumi-ink text, three muted accents
+   - mincho serif for headings, quiet gothic sans for body
+   - small, precise secondary text; no rules, no uppercase, no decoration
+   Original version is in git (styles.css @ HEAD).
+   ------------------------------------------------------------------ */
+
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+
+:root {
+  --paper: #ffffff;
+  --ink: #1f1f1d;          /* sumi: softer than pure black */
+  --ink-muted: #75736e;    /* small print */
+  --indigo: #2d4a6b;       /* ai-iro, muted */
+  --vermillion: #b8492f;   /* shu, muted */
+  --moss: #6b7a45;         /* koke-iro, muted */
+
+  --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  --r-background-color: var(--paper);
+  --r-main-color: var(--ink);
+  --r-heading-color: var(--ink);
+  --r-main-font: var(--font-gothic);
+  --r-main-font-size: 37px; /* gothic Latin runs wider than Source Sans */
+  --r-heading-font: var(--font-mincho);
+  --r-heading-font-weight: 500;
+  --r-heading-letter-spacing: 0.02em;
+  --r-link-color: var(--indigo);
+  --r-link-color-hover: var(--vermillion);
+}
+
+.reveal-viewport {
+  background: var(--paper);
+}
+
+.reveal {
+  color: var(--ink);
+}
+
+.reveal .slides {
+  font-size: 37px;
+}
+
+.reveal strong,
+.reveal b {
+  font-weight: 500;
+}
+
+/* ---------------- Headings ---------------- */
+
+/* Section slides (level 2): small mincho title; typography and space carry the slide. */
+.reveal h2 {
+  color: var(--ink);
+  font-family: var(--font-mincho);
+  font-weight: 400;
+  font-size: 1.5em;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  border: none;
+  margin-top: 0.4em;
+}
+
+/* Content slides (level 3). */
+.reveal h3 {
+  color: var(--ink);
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 1.2em;
+  letter-spacing: 0.03em;
+  margin-top: 0.3em;
+  margin-bottom: 0.5em;
+}
+
+.reveal p {
+  font-size: 1em;
+}
+
+.smaller {
+  font-size: 70%;
+  color: var(--ink-muted);
+}
+
+.reveal .slides figcaption,
+.reveal .slides .caption {
+  color: var(--ink-muted);
+  font-size: 0.6em;
+}
+
+/* ---------------- Accent remapping ----------------
+   The .qmd uses inline colours for semantic roles. Map each onto the
+   muted palette without touching the source.
+     teal  #025E73 (P_0, modularity)        -> indigo
+     green #378C5C / #558f55 (s_g)          -> moss
+     red   #D94E4E (D_g, interactivity)     -> vermillion
+     blue  #14548C (FDR headings)           -> ink
+   MathJax rewrites \color{} to rgb(), so both forms are listed. */
+
+.reveal [style*="#025E73" i],
+.reveal [style*="rgb(2, 94, 115)"] {
+  color: var(--indigo) !important;
+}
+
+.reveal [style*="#378C5C" i],
+.reveal [style*="#558f55" i],
+.reveal [style*="rgb(85, 143, 85)"] {
+  color: var(--moss) !important;
+}
+
+.reveal [style*="#D94E4E" i],
+.reveal [style*="rgb(217, 78, 78)"] {
+  color: var(--vermillion) !important;
+}
+
+.reveal h3 [style*="#14548C" i] {
+  color: var(--ink) !important;
+}
+
+/* ---------------- Chrome ---------------- */
+
+.reveal .progress {
+  color: var(--vermillion);
+  height: 2px;
+}
+
+.reveal .slide-menu-button a,
+.reveal .slide-menu-button .fas {
+  color: var(--ink-muted) !important;
+  opacity: 0.4;
+}
+
+.reveal .slide-number {
+  color: var(--ink-muted);
+  background: transparent;
+  font-family: var(--font-gothic);
+}
+
+/* ---------------- Title slide ---------------- */
 
 .custom-title-slide {
   position: relative;
@@ -7,12 +145,15 @@
 }
 
 .custom-title-slide .title {
-  font-size: 1.6em !important;
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 1.45em !important;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
   text-align: left !important;
-  margin-bottom: 0.5em;
+  color: var(--ink);
   width: 100%;
-  margin-left: 0;
-  margin-top: .5em;
+  margin: 0.5em 0 0.5em 0;
 }
 
 .custom-title-slide .title-slide-cover {
@@ -33,85 +174,40 @@
   bottom: 2em;
   padding: 0;
   box-sizing: border-box;
+  font-size: 0.6em;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
 }
+
 .custom-title-slide .title-slide-bottom-left,
 .custom-title-slide .title-slide-bottom-right {
   min-width: 0;
 }
+
 .custom-title-slide .title-slide-bottom-left {
   text-align: left;
 }
+
 .custom-title-slide .title-slide-bottom-right {
   text-align: right;
-}
-.custom-title-slide .author-name {
-  font-weight: bold;
-  margin-bottom: 0.2em;
-}
-
-.custom-title-slide .seminar-name {
-  font-size: 1.1em;
-  font-weight: bold;
-  margin-bottom: 0.5em;
-}
-.custom-title-slide .seminar-date {
-  font-size: 1em;
-}
-
-.custom-title-slide .title {
-  font-size: 1.6em !important;
-  text-align: left !important;
-  margin-bottom: 0.5em;
 }
 
 .custom-title-slide .author-name,
 .custom-title-slide .seminar-name {
-  font-weight: bold;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 1.15em;
+  margin-bottom: 0.2em;
 }
 
-.custom-title-slide .lab-link a {
-  color: #14548C;
-  text-decoration: none;
-}
-
-.custom-title-slide .author-lab {
-  margin-top: 0.5em;
-  font-size: 1em;
-}
-
-.custom-title-slide .seminar-date {
-  font-size: 1em;
-}
-
+.custom-title-slide .lab-link a,
 .custom-title-slide .talk-link a {
-  font-size: 1em;
-  color: #14548C;
+  color: var(--indigo);
   text-decoration: none;
 }
 
-
-.reveal h2 {
-  color: #14548C;
-  font-size: 2em;
-  border-bottom: 2px solid #9BBFB2; /* Adds a nice underline */
-  text-transform: uppercase;
-}
-
-/* Sub-headings (Level 3) */
-.reveal h3 {
-  color: #11468C;
-  font-size: 1m;
-  margin-top: 20px;
-}
-
-.reveal p {
-    font-size: 1em;
-}
-
-.smaller {
-    font-size: 80%;
-    color: #4657b6;
-}
+/* ---------------- Content helpers ---------------- */
 
 .reveal section img {
   display: block;
@@ -127,16 +223,23 @@
 
 .references {
   font-size: 0.55em;
-  line-height: 1.4;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
+
 /* Center a code block as a unit while keeping its text left-aligned. */
 .reveal .centered-code {
   display: flex;
-  font-size: 50px;
+  font-size: 45px;
   justify-content: center;
 }
 
 .reveal .centered-code pre {
   width: auto;
   margin: 0;
+  box-shadow: none;
+}
+
+.reveal pre code {
+  color: var(--ink);
 }
