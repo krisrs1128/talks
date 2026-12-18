@@ -439,7 +439,7 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <h3 id="fragmented-neighborhoods">Fragmented Neighborhoods</h3>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Besides RMetric, we also visualize distortions using the scatterplot of true vs. embedding neighborhood distances.</p>
+<p>We can visualize distortions by plotting true vs.&nbsp;embedding neighborhood distances.</p>
 </div><div class="column" style="width:50%;">
 <p><img data-src="figures/distance_preservation.png" width="400"></p>
 </div></div>
@@ -526,8 +526,9 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <img data-src="20261218_files/figure-revealjs/unnamed-chunk-2-1.png" width="960" class="r-stretch"></section>
 <section id="semisynthetic-data" class="slide level2">
 <h2>Semisynthetic Data</h2>
-<p><br> <br> <br> <br> <br> <br> <br></p>
-<p><span style="font-size: 36px"> Sankaran, K., Kodikara, S., Li, J. J., &amp; Cao, K.-A. L. (2024). Semisynthetic simulation for microbiome data analysis. Briefings in Bioinformatics, 26(1), bbaf051. doi:10.1093/bib/bbaf051 </span></p>
+<p><br> <br> <br> <br> <br></p>
+<p><span style="font-size: 36px"> Sankaran, K., Kodikara, S., Li, J. J., &amp; Cao, K.-A. L. (2024). Semisynthetic simulation for microbiome data analysis. Briefings in Bioinformatics, 26(1), bbaf051. doi:10.1093/bib/bbaf051</span></p>
+<p>Song, D., Chen, S., Lee, C., Wang, C., Liu, P., Yang, Y., Li, K., Cen, Y., Yan, G., Wang, Q., Ge, X., Wang, W., Wen, T., Shams, D., Sankaran, K., Konstantinides, N., Li, W., &amp; Li, J. J. (2026). Synthetic control enables reliable cluster validation and marker discovery in omics data: From single-cell and spatial to population-scale. </p>
 </section>
 <section class="slide level2">
 
@@ -595,6 +596,77 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <p><img src="figures/gth_sim7.png" width="500/"></p>
 </div>
 <p>This should cause concern about the original analysis: Hospitals specialize in cancer types. Then again, this simulation is quite unrealistic.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="challenges-2">Challenges</h3>
+<p>Simulation interfaces often suffer from what researchers in human-computer interaction call interaction gulfs <span class="citation" data-cites="Hutchins1985-oz">(<a href="" role="doc-biblioref" onclick="return false;">E. L. Hutchins et al. 1985</a>)</span>. It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.</p>
+<div style="text-align: center;">
+<p><img src="figures/interaction_gulfs.png" width="800/"></p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="nouns-verbs">Nouns &amp; Verbs</h3>
+<p>We can break the interface design question into two parts.</p>
+<ol type="1">
+<li><p><strong>Data Structures</strong>: How can we represent the simulator in a way that is both transparent to a human and precise enough for a computer?</p></li>
+<li><p><strong>Operations</strong>: How can we encourage users to study and tinker with the data structures?</p></li>
+</ol>
+<p>If the resulting grammar is expressive enough, then we will be able to freely compose novel simulators.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="verbs-nullify">Verbs: <span style="color:#025E73">Nullify</span></h3>
+<ol type="1">
+<li>These data are from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
+<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a subset of proteins.</li>
+</ol>
+<div class="columns">
+<div class="column" style="width:75%;">
+<p><img src="figures/nulls_unaltered.png"></p>
+</div><div class="column" style="width:25%;">
+<p><img src="figures/pairwise_cors.png"></p>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="verbs-nullify-1">Verbs: <span style="color:#025E73">Nullify</span></h3>
+<ol type="1">
+<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
+<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
+</ol>
+<div class="columns">
+<div class="column" style="width:75%;">
+<p><img src="figures/altered_ns.png"></p>
+</div><div class="column" style="width:25%;">
+<p><img src="figures/pairwise_cors_altered.png"></p>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="verbs-join">Verbs: <span style="color:#025E73">Join</span></h3>
+<p>We make it possible to combine simulators like Lego blocks.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a>models <span class="op">=</span> {</span>
+<span id="cb1-2"><a href=""></a>    <span class="st">"rna"</span>: simulators.SpatialNegBinCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>),</span>
+<span id="cb1-3"><a href=""></a>    <span class="st">"methylation"</span>: simulators.SpatialBernoulliCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>)</span>
+<span id="cb1-4"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<img src="figures/simulator_join_motivation.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="verbs-join-1">Verbs: <span style="color:#025E73">Join</span></h3>
+<p>This can be done by conditioning them on shared latent structure. We can plug in different data integration methods (here we use scJoint).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>integrator <span class="op">=</span> ScJointIntegrator()</span>
+<span id="cb2-2"><a href=""></a>joint <span class="op">=</span> simulators.shared_latent(models, integrator<span class="op">=</span>integrator)</span>
+<span id="cb2-3"><a href=""></a>joint.fit(training)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="text-align: center;">
+<p><img src="figures/simulator_join.png" width="1200/"></p>
+</div>
 </section>
 <section class="slide level2">
 
@@ -872,77 +944,6 @@ R(t)=\{g:{\color{#D94E4E}D_g}\ge t\},\qquad L(t)=\{g:{\color{#D94E4E}D_g}\le-t\}
 </section>
 <section class="slide level2">
 
-<h3 id="challenges-2">Challenges</h3>
-<p>Simulation interfaces often suffer from what researchers in human-computer interaction call interaction gulfs <span class="citation" data-cites="Hutchins1985-oz">(<a href="" role="doc-biblioref" onclick="return false;">Edwin L. Hutchins et al. 1985b</a>)</span>. It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.</p>
-<div style="text-align: center;">
-<p><img src="figures/interaction_gulfs.png" width="800/"></p>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="nouns-verbs">Nouns &amp; Verbs</h3>
-<p>We can break the interface design question into two parts.</p>
-<ol type="1">
-<li><p><strong>Data Structures</strong>: How can we represent the simulator in a way that is both transparent to a human and precise enough for a computer?</p></li>
-<li><p><strong>Operations</strong>: How can we encourage users to study and tinker with the data structures?</p></li>
-</ol>
-<p>If the resulting grammar is expressive enough, then researchers will be able to solve problems we may not have anticipated.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="verbs-nullify">Verbs: <span style="color:#025E73">Nullify</span></h3>
-<ol type="1">
-<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
-<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
-</ol>
-<div class="columns">
-<div class="column" style="width:75%;">
-<p><img src="figures/nulls_unaltered.png"></p>
-</div><div class="column" style="width:25%;">
-<p><img src="figures/pairwise_cors.png"></p>
-</div></div>
-</section>
-<section class="slide level2">
-
-<h3 id="verbs-nullify-1">Verbs: <span style="color:#025E73">Nullify</span></h3>
-<ol type="1">
-<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
-<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
-</ol>
-<div class="columns">
-<div class="column" style="width:75%;">
-<p><img src="figures/altered_ns.png"></p>
-</div><div class="column" style="width:25%;">
-<p><img src="figures/pairwise_cors_altered.png"></p>
-</div></div>
-</section>
-<section class="slide level2">
-
-<h3 id="verbs-join">Verbs: <span style="color:#025E73">Join</span></h3>
-<p>We make it possible to combine simulators like Lego blocks.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>models <span class="op">=</span> {</span>
-<span id="cb2-2"><a href=""></a>    <span class="st">"rna"</span>: simulators.SpatialNegBinCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>, <span class="op">**</span>spatial_settings),</span>
-<span id="cb2-3"><a href=""></a>    <span class="st">"methyl"</span>: simulators.SpatialBernoulliCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>, <span class="op">**</span>spatial_settings),</span>
-<span id="cb2-4"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-
-<img src="figures/simulator_join_motivation.png" class="r-stretch"></section>
-<section class="slide level2">
-
-<h3 id="verbs-join-1">Verbs: <span style="color:#025E73">Join</span></h3>
-<p>This can be done by conditioning them on shared latent structure. We can plug in different data integration methods (here we use scJoint).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a>integrator <span class="op">=</span> ScJointIntegrator()</span>
-<span id="cb3-2"><a href=""></a>joint <span class="op">=</span> simulators.shared_latent(models, integrator<span class="op">=</span>integrator)</span>
-<span id="cb3-3"><a href=""></a>joint.fit(training)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div style="text-align: center;">
-<p><img src="figures/simulator_join.png" width="1200/"></p>
-</div>
-</section>
-<section class="slide level2">
-
 <h3 id="rmetric-motivation">RMetric Motivation</h3>
 <p>The RMetric algorithm <span class="citation" data-cites="perrault2006metric mcqueen2016megaman">(<a href="" role="doc-biblioref" onclick="return false;">Perrault-Joncas and Meila 2006</a>; <a href="" role="doc-biblioref" onclick="return false;">McQueen et al. 2016</a>)</span> quantifies distortion geometrically. To motivate the algorithm, consider the distortion induced by mapping the sphere into latitude/longitude coordinates.</p>
 
@@ -1114,7 +1115,7 @@ H_{kk'}^{(\cdot)} := \frac{1}{2}\left[L\left(z_{k} \circ z_{k'}\right) - z_{k} \
 <section class="slide level2">
 
 <h3 id="interaction-gulfs">Interaction Gulfs</h3>
-<p>There are two classic challenges in interactive interfaces <span class="citation" data-cites="Hutchins1985">(<a href="" role="doc-biblioref" onclick="return false;">Edwin L. Hutchins et al. 1985a</a>)</span>,</p>
+<p>There are two classic challenges in interactive interfaces <span class="citation" data-cites="Hutchins1985">(<a href="" role="doc-biblioref" onclick="return false;">E. Hutchins et al. 1985</a>)</span>,</p>
 <ul>
 <li>Gulf of Execution: The gap between what you want to do and how you specify it in the system.</li>
 </ul>
@@ -1124,7 +1125,7 @@ H_{kk'}^{(\cdot)} := \frac{1}{2}\left[L\left(z_{k} \circ z_{k'}\right) - z_{k} \
 <section class="slide level2">
 
 <h3 id="interaction-gulfs-1">Interaction Gulfs</h3>
-<p>There are two classic challenges in interactive interfaces <span class="citation" data-cites="Hutchins1985">(<a href="" role="doc-biblioref" onclick="return false;">Edwin L. Hutchins et al. 1985a</a>)</span>,</p>
+<p>There are two classic challenges in interactive interfaces <span class="citation" data-cites="Hutchins1985">(<a href="" role="doc-biblioref" onclick="return false;">E. Hutchins et al. 1985</a>)</span>,</p>
 <ul>
 <li>Gulf of Evaluation: The gap between what the system shows you and an understanding of what it represents.</li>
 </ul>
@@ -1168,11 +1169,11 @@ Heer, Jeffrey, and Michael Bostock. 2010. <span>“Crowdsourcing Graphical Perce
 <div id="ref-Hein2005" class="csl-entry" role="listitem">
 Hein, Matthias, Jean-Yves Audibert, and Ulrike von Luxburg. 2005. <span>“From Graphs to Manifolds – Weak and Strong Pointwise Consistency of Graph Laplacians.”</span> In <em>Learning Theory</em>. Springer Berlin Heidelberg. <a href="https://doi.org/10.1007/11503415_32">https://doi.org/10.1007/11503415_32</a>.
 </div>
-<div id="ref-Hutchins1985" class="csl-entry" role="listitem">
-Hutchins, Edwin L., James D. Hollan, and Donald A. Norman. 1985a. <span>“Direct Manipulation Interfaces.”</span> <em>Human–Computer Interaction</em> 1 (4): 311–38. <a href="https://doi.org/10.1207/s15327051hci0104_2">https://doi.org/10.1207/s15327051hci0104_2</a>.
-</div>
 <div id="ref-Hutchins1985-oz" class="csl-entry" role="listitem">
-Hutchins, Edwin L, James D Hollan, and Donald A Norman. 1985b. <span>“Direct Manipulation Interfaces.”</span> <em>Hum.-Comput. Interact.</em> 1 (4): 311–38.
+Hutchins, Edwin L, James D Hollan, and Donald A Norman. 1985. <span>“Direct Manipulation Interfaces.”</span> <em>Hum.-Comput. Interact.</em> 1 (4): 311–38.
+</div>
+<div id="ref-Hutchins1985" class="csl-entry" role="listitem">
+Hutchins, Edwin, James D. Hollan, and Donald A. Norman. 1985. <span>“Direct Manipulation Interfaces.”</span> <em>Human–Computer Interaction</em> 1 (4): 311–38. <a href="https://doi.org/10.1207/s15327051hci0104_2">https://doi.org/10.1207/s15327051hci0104_2</a>.
 </div>
 <div id="ref-simplystatisticsSimplyStatistics" class="csl-entry" role="listitem">
 Irizarry, Rafael. 2024. <em><span>S</span>imply <span>S</span>tatistics: <span>B</span>iologists, Stop Putting <span>U</span><span>M</span><span>A</span><span>P</span> Plots in Your Papers — Simplystatistics.org</em>. <a href="https://simplystatistics.org/posts/2024-12-23-biologists-stop-including-umap-plots-in-your-papers/" class="uri">Https://simplystatistics.org/posts/2024-12-23-biologists-stop-including-umap-plots-in-your-papers/</a>.

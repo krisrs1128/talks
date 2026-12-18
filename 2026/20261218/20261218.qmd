@@ -305,8 +305,8 @@ difference is captured in the local metrics.
 
 :::: {.columns}
 ::: {.column width="50%"}
-Besides RMetric, we also visualize distortions using the scatterplot of true vs.
-embedding neighborhood distances.
+We can visualize distortions by plotting true vs.  embedding neighborhood
+distances.
 :::
 ::: {.column width="50%"}
 ![](figures/distance_preservation.png){width=400}
@@ -470,11 +470,11 @@ ggplot(kappa) +
 <br/>
 <br/>
 <br/>
-<br/>
-<br/>
 
 <span style="font-size: 36px">
 Sankaran, K., Kodikara, S., Li, J. J., & Cao, K.-A. L. (2024). Semisynthetic simulation for microbiome data analysis. Briefings in Bioinformatics, 26(1), bbaf051. doi:10.1093/bib/bbaf051
+
+Song, D., Chen, S., Lee, C., Wang, C., Liu, P., Yang, Y., Li, K., Cen, Y., Yan, G., Wang, Q., Ge, X., Wang, W., Wen, T., Shams, D., Sankaran, K., Konstantinides, N., Li, W., & Li, J. J. (2026). Synthetic control enables reliable cluster validation and marker discovery in omics data: From single-cell and spatial to population-scale.
 </span>
 
 ---
@@ -582,6 +582,105 @@ This should cause concern about the original analysis: Hospitals specialize in
 cancer types. Then again, this simulation is quite unrealistic.
 
 ---
+
+### Challenges
+
+Simulation interfaces often suffer from what researchers in human-computer interaction call interaction gulfs [@Hutchins1985-oz].
+It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.
+
+::: {style="text-align: center;"}
+<img src="figures/interaction_gulfs.png" width=800/>
+:::
+
+---
+
+### Nouns & Verbs
+
+We can break the interface design question into two parts.
+
+1. **Data Structures**: How can we represent the simulator in a way that is both
+transparent to a human and precise enough for a computer?
+
+1. **Operations**: How can we encourage users to study and tinker with the data
+structures?
+
+If the resulting grammar is expressive enough, then we will be able to freely
+compose novel simulators.
+
+```{r, read_data, echo = FALSE}
+#sce <- readRDS(url("https://go.wisc.edu/77uf3h"))[1:10, ]
+sce <- readRDS("data/PANCREAS_sce.rds")
+```
+
+---
+
+### Verbs: <span style="color:#025E73">Nullify</span>
+
+1. These data are from a longitudinal microbiome study about the proteins
+present in a mouse model of Huntington's Disease [@kong2020microbiome].
+2. We can use `nullify` to define a synthetic null with no disease effect for a subset of proteins.
+
+:::: {.columns}
+::: {.column width="75%"}
+<img src="figures/nulls_unaltered.png"/>
+:::
+::: {.column width="25%"}
+<img src="figures/pairwise_cors.png"/>
+:::
+::::
+
+---
+
+### Verbs: <span style="color:#025E73">Nullify</span>
+
+1. This example is from a longitudinal microbiome study about the proteins
+present in a mouse model of Huntington's Disease
+[@kong2020microbiome].
+2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
+
+:::: {.columns}
+::: {.column width="75%"}
+<img src="figures/altered_ns.png"/>
+:::
+::: {.column width="25%"}
+<img src="figures/pairwise_cors_altered.png"/>
+:::
+::::
+
+---
+
+### Verbs: <span style="color:#025E73">Join</span>
+
+We make it possible to combine simulators like Lego blocks.
+
+```{python illustrate_joins, echo = TRUE, eval = FALSE}
+models = {
+    "rna": simulators.SpatialNegBinCopula(mean_formula="~ cell_type"),
+    "methylation": simulators.SpatialBernoulliCopula(mean_formula="~ cell_type")
+}
+```
+
+<img src="figures/simulator_join_motivation.png"/>
+
+---
+
+### Verbs: <span style="color:#025E73">Join</span>
+
+This can be done by conditioning them on shared latent structure.  We can plug
+in different data integration methods (here we use scJoint).
+
+```{python join_simulators, echo = TRUE, eval = FALSE}
+integrator = ScJointIntegrator()
+joint = simulators.shared_latent(models, integrator=integrator)
+joint.fit(training)
+```
+
+::: {style="text-align: center;"}
+<img src="figures/simulator_join.png" width = 1200/>
+:::
+
+---
+
 
 ### Sanity Checks: Spatial Domains
 
@@ -867,104 +966,6 @@ Our workshop materials are online:
 * Collaborators: Shuzhen Zhang, Marina Meila, Jiadong Mao, Saritha Kodikara, Kim-Anh Le Cao, Yiwen Yang, Qingyang Wang, Jingyi Jessica Li, Andres Colubri
 * Lab Members: Megan Kuo, Yuliang Peng, Langtian Ma, Cameron Jones, Jiaxin Ye, Helena Huang, Jiarui Gong
 * Funding: NIGMS R01GM152744, NIAID R01AI184095, Gates INV-072185, NIH R01HG014687
-
----
-
-### Challenges
-
-Simulation interfaces often suffer from what researchers in human-computer interaction call interaction gulfs [@Hutchins1985-oz].
-It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.
-
-::: {style="text-align: center;"}
-<img src="figures/interaction_gulfs.png" width=800/>
-:::
-
----
-
-### Nouns & Verbs
-
-We can break the interface design question into two parts.
-
-1. **Data Structures**: How can we represent the simulator in a way that is both
-transparent to a human and precise enough for a computer?
-
-1. **Operations**: How can we encourage users to study and tinker with the data
-structures?
-
-If the resulting grammar is expressive enough, then researchers will be able to
-solve problems we may not have anticipated.
-
-```{r, read_data, echo = FALSE}
-#sce <- readRDS(url("https://go.wisc.edu/77uf3h"))[1:10, ]
-sce <- readRDS("data/PANCREAS_sce.rds")
-```
-
----
-
-### Verbs: <span style="color:#025E73">Nullify</span>
-
-1. This example is from a longitudinal microbiome study about the proteins
-present in a mouse model of Huntington's Disease [@kong2020microbiome].
-2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
-
-:::: {.columns}
-::: {.column width="75%"}
-<img src="figures/nulls_unaltered.png"/>
-:::
-::: {.column width="25%"}
-<img src="figures/pairwise_cors.png"/>
-:::
-::::
-
----
-
-### Verbs: <span style="color:#025E73">Nullify</span>
-
-1. This example is from a longitudinal microbiome study about the proteins
-present in a mouse model of Huntington's Disease
-[@kong2020microbiome].
-2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
-
-:::: {.columns}
-::: {.column width="75%"}
-<img src="figures/altered_ns.png"/>
-:::
-::: {.column width="25%"}
-<img src="figures/pairwise_cors_altered.png"/>
-:::
-::::
-
----
-
-### Verbs: <span style="color:#025E73">Join</span>
-
-We make it possible to combine simulators like Lego blocks.
-
-```{python illustrate_joins, echo = TRUE, eval = FALSE}
-models = {
-    "rna": simulators.SpatialNegBinCopula(mean_formula="~ cell_type", **spatial_settings),
-    "methyl": simulators.SpatialBernoulliCopula(mean_formula="~ cell_type", **spatial_settings),
-}
-```
-
-<img src="figures/simulator_join_motivation.png"/>
-
----
-
-### Verbs: <span style="color:#025E73">Join</span>
-
-This can be done by conditioning them on shared latent structure.  We can plug
-in different data integration methods (here we use scJoint).
-
-```{python join_simulators, echo = TRUE, eval = FALSE}
-integrator = ScJointIntegrator()
-joint = simulators.shared_latent(models, integrator=integrator)
-joint.fit(training)
-```
-
-::: {style="text-align: center;"}
-<img src="figures/simulator_join.png" width = 1200/>
-:::
 
 ---
 
