@@ -129,3 +129,14 @@
   font-size: 0.55em;
   line-height: 1.4;
 }
+/* Center a code block as a unit while keeping its text left-aligned. */
+.reveal .centered-code {
+  display: flex;
+  font-size: 50px;
+  justify-content: center;
+}
+
+.reveal .centered-code pre {
+  width: auto;
+  margin: 0;
+}

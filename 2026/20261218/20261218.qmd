@@ -54,17 +54,6 @@ Figure from @heer2010crowdsourcing.
 
 ---
 
-### Visualizing High Dimensions
-
-Effective visualization becomes even more difficult when we measure many
-features.
-
-![](figures/stop_umap.png)
-
-There's only so much we can show in a single view.
-
----
-
 ### Tools for Thought
 
 1. The purpose of statistics is to improve the quality of our thinking about
@@ -500,473 +489,6 @@ development.
 
 ---
 
-### Challenges
-
-Simulation interfaces often suffer from what researchers in human-computer interfaces call interaction gulfs [@Hutchins1985-oz].
-It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.
-
-::: {style="text-align: center;"}
-<img src="figures/interaction_gulfs.png" width=800/>
-:::
-
----
-
-<g style="font-size: 36px">
-<b>Main Idea: Apply interactive computing principles to multi-omics simulation.</b>
-</g>
-<br/>
-<br/>
-
-<img class="inline-icon" src="figures/Lego_Brick_4.svg" width="50" alt=""/> <span style="color:#025E73">Modularity</span>: We should be able to build
-problem-specific simulators by composing simple pieces.
-
-<img class="inline-icon" src="figures/computer_mouse.png" width="35" alt=""/> <span style="color:#D94E4E">Interactivity</span>: We should give domain
-researchers agency in designing, evaluating, and modifying statistical
-hypotheses.
-
-<img class="inline-icon" src="figures/speech_bubbles.png" width="70" alt=""/> <span style="color:#378C5C">Cooperation</span>: Science is a social activity, and good
-tools  allow researchers to build upon one another's work.
-
----
-
-### `scDesign3` Review
-
-The rest of the talk will be about preparing a tidy-like interface fo
-`scDesign3` [@Song2023scDesign3GR].  Let's review that package's approach.
-
-::: {style="text-align: center;"}
-<img src="figures/scdesignOverview.png" width=800/>
-:::
-
-First, we estimate models $\hat{F}_{g}\left(y_{i} \vert \mathbf{x}_{i}\right)$ for each gene $g$.
-
-* Can use a variety of families: Gaussian, Poisson, Negative Binomial,...
-* Can learn relationships for each parameter $\theta\left(\mathbf{x}_{i}\right)$.
-
----
-
-### `scDesign3` Review
-
-:::: {.columns}
-::: {.column width="50%"}
-<img src="figures/scdesignOverview2.png" width=400/>
-:::
-::: {.column width="50%"}
-1. Next, we model the joint distribution of quantiles using a copula model.
-
-1. This correlates genes even after conditioning on the same $\mathbf{x}_{i}$.
-:::
-::::
-
----
-
-### Nouns & Verbs
-
-We can break the interface design question into two parts.
-
-1. **Data Structures**: How can we represent the simulator in a way that is both
-transparent to a human and precise enough for a computer?
-
-1. **Operations**: How can we encourage users to study and tinker with the data
-structures?
-
-If the resulting grammar is expressive enough, then researchers will be able to
-solve problems we may not have anticipated.
-
-```{r, read_data, echo = FALSE}
-#sce <- readRDS(url("https://go.wisc.edu/77uf3h"))[1:10, ]
-sce <- readRDS("data/PANCREAS_sce.rds")
-```
-
----
-
-### Verbs: <span style="color:#025E73">Mutate</span>
-
-1. This example is from a longitudinal microbiome study about the proteins
-present in a mouse model of Huntington's Disease [@kong2020microbiome].
-2. We can use `mutate` to define a synthetic null with no disease effect for a known subset of genes.
-
-:::: {.columns}
-::: {.column width="75%"}
-<img src="figures/nulls_unaltered.png"/>
-:::
-::: {.column width="25%"}
-<img src="figures/pairwise_cors.png"/>
-:::
-::::
-
----
-
-### Verbs: <span style="color:#025E73">Mutate</span>
-
-1. This example is from a longitudinal microbiome study about the proteins
-present in a mouse model of Huntington's Disease
-[@kong2020microbiome].
-2. We can use `mutate` to define a synthetic null with no disease effect for a known subset of genes.
-
-:::: {.columns}
-::: {.column width="75%"}
-<img src="figures/altered_ns.png"/>
-:::
-::: {.column width="25%"}
-<img src="figures/pairwise_cors_altered.png"/>
-:::
-::::
-
----
-
-### Verbs: <span style="color:#025E73">Join</span>
-
-We should make it possible to combine simulators like Lego blocks.
-```{r, echo = FALSE}
-SCGEMMETH_sce <- readRDS(url("https://go.wisc.edu/q712e3"))
-SCGEMRNA_sce <-readRDS(url("https://go.wisc.edu/9n6u1y"))
-
-rownames(SCGEMMETH_sce) <- make.names(rownames(SCGEMMETH_sce))
-rownames(SCGEMRNA_sce) <- make.names(rownames(SCGEMRNA_sce))
-```
-
-```{r illustrate_joins, echo = TRUE, eval = FALSE}
-experiments <- list(methylation = SCGEMMETH_sce, rna = SCGEMRNA_sce)
-families <- list(~ BI(), ~ GaussianLSS())
-sims <- experiments |>
-  map2(families, \(x, y) setup_simulator(x, ~ cell_type, y))
-```
-
-<img src="figures/simulator_join_motivation.png"/>
-
----
-
-### Verbs: <span style="color:#025E73">Join</span> (Copula)
-
-One approach is to merge the list of marginal distributions and re-estimate the joint distribution.
-
-```{r, join_simulators_glasso, echo = TRUE, eval = FALSE}
-sim_joined <- map(sims, estimate, nu = 0.1) |>
-  join_copula(copula_glasso())
-```
-
-This assumes that we have samples where all features are measured.
-
-::: {style="text-align: center;"}
-<img src="figures/copula_join.png" width = 700/>
-:::
-
----
-
-### Verbs: <span style="color:#025E73">Join</span> (Conditioning)
-
-Alternatively, we can combine two simulators by conditioning them on shared latent structure.
-
-```{r join_simulators, echo = TRUE, eval = FALSE}
-sim_joined <- join_pamona(sims)
-```
-
-::: {style="text-align: center;"}
-<img src="figures/simulator_join.png" width = 1200/>
-:::
-
----
-
-### Articulating Hypotheses: Spatial Domains
-
-The domain detection problem has attracted substantial interest in spatial omics
-[@Cai2026]. The goals are to,
-
-- Identify the spatial regions with shared gene expression patterns.
-- Look for those genes that are differentially expressed between them.
-
-![](figures/spatial_de_example.png)
-
----
-
-### Selection Bias
-
-This procedure suffers from selection bias, which can be seen even in non-spatial data [@Gao2022; @JMLR:v24:22-0371].
-
-:::: {.columns}
-::: {.column width="50%"}
-![](figures/s05_selection_bias_scatter.png){fig-align="center" height="440"}
-:::
-::: {.column width="50%"}
-![](figures/s05_pvalue_hist.png){fig-align="center" height="290"}
-:::
-::::
-
----
-
-### ClusterDE Recipe
-
-We can run the entire workflow on a **synthetic null**, a simulated dataset where
-there is no signal by design.
-
-1. Cluster the synthetic null data.
-
-2. Test each feature's difference across clusters.
-
-3. Use the associated $p$-values to construct a null distribution.
-
----
-
-### Test Statistics
-
-Let $X\in\mathbb R^{N\times G}$ be a cell-by-gene expression matrix.
-If we cluster and test the difference in gene $g$'s expression, we could
-measure,
-
-$$
-s_g(X)=-\log p_g(X).
-$$
-
-The usual $p$-value thresholds are not valid, but we still expect this to be
-larger if there is a real difference between clusters.
-
----
-
-### Contrast Scores {.compact}
-
-:::: {.columns}
-::: {.column width="62%"}
-The ClusterDE method,
-
-1. Fits a null model $P_0$ to $X$ that forces all genes to belong to one
-cluster
-2. Draws a synthetic null $X^0$ from this model.
-
-3. Defines contrast scores,
-
-    $$
-    D_g=s_g(X)-s_g(X^0).
-    $$
-
-    to detect genes whose expression between-cluster differences can't be explained
-    by selection bias alone.
-:::
-::: {.column width="38%"}
-![Suppose the real data are two clusters.](figures/clusterde_sketches/observed_clusters.png){fig-align="center" height="230"}
-
-![We fit the best one-cluster null $P_0$ to the same data](figures/clusterde_sketches/fitted_null.png){fig-align="center" height="230"}
-:::
-::::
-
----
-
-### Contrast Scores
-
-:::: {.columns}
-::: {.column width="45%"}
-![](figures/clusterde_sketches/score_comparison.png){fig-align="center" height="480"}
-:::
-::: {.column width="55%"}
-Compare each gene's score on the real data $s_g(X)$ with its score on the
-synthetic null $s_g(X^0)$.
-
-- Null genes will lie along the diagonal
-- True marker genes will lie above the diagonal.
-:::
-::::
-
----
-
-### Null Model: Transcriptomic Assays {.compact}
-
-::::: {.columns}
-:::: {.column width="64%"}
-The procedure depends on the model $P_0$. For cell $n$ and gene $g$, we use,
-$$
-X_{ng}\sim \mathrm{NB}(\mu_g,\varphi_g)
-$$
-parameterized by
-$$
-\mathbb E[X_{ng}]=\mu_g \qquad
-\mathrm{Var}(X_{ng})=\mu_g+\varphi_g\mu_g^2 .
-$$
-
-For gene-gene dependence, we use a copula,
-
-$$
-z_n\overset{iid}{\sim}N_G(0,R),\qquad
-X_{ng}=F_g^{-1}\big(\Phi(z_{ng})\big).
-$$
-
-where $F_g$ is the $\mathrm{NB}(\mu_g,\varphi_g)$ CDF and $\Phi$ is the standard normal CDF.
-::::
-:::: {.column width="36%"}
-![A gene consistent with $P_0$.](figures/clusterde_sketches/transcriptomic_unimodal.png){fig-align="center" height="200"}
-
-![A gene that cannot be well-approximated by $P_0$](figures/clusterde_sketches/transcriptomic_bimodal.png){fig-align="center" height="240"}
-::::
-:::::
-
----
-
-### Null Model: Spatial Data {.compact}
-
-Let $s_n=(x_n,y_n)$ be the location of cell $n$ and model,
-
-$$
-X_{ng}\sim \mathrm{NB}(\mu_{ng},\varphi_g) \\
-\log\mu_{ng}=\beta_g+f_g(s_n),
-$$
-
-where $f_g$ is smooth^[We have to control the complexity to avoid fitting sharp jumps, but this is admittedly heuristic.] (e.g., a
-Gaussian process or thin plate spline). We again use a copula to model gene-gene
-dependence.
-
-::: {.columns}
-::: {.column width="50%"}
-![The null allows for smooth spatial variation.](figures/clusterde_sketches/spatial_smooth.png){fig-align="center" height="210"}
-:::
-::: {.column width="50%"}
-![A sharp boundary suggests a true spatial cluster ("domain").](figures/clusterde_sketches/spatial_boundary.png){fig-align="center" height="210"}
-:::
-:::
-
-
----
-
-### FDR Estimation
-
-For $t>0$, set
-
-$$
-R(t)=\{g:D_g\ge t\},\qquad L(t)=\{g:D_g\le-t\}.
-$$
-
-:::: {.columns}
-::: {.column width="45%"}
-$R(t)$ are the set of rejected genes. Under symmetry of the null, we can
-estimate the number of false discoveries using the tail area $|L(t)|$.
-:::
-::: {.column width="55%"}
-![Null genes (black), real signal (blue)](figures/clusterde_sketches/contrast_tails.png){fig-align="center" height="300"}
-:::
-::::
-
----
-
-### FDR Estimation
-
-![](figures/clusterde_sketches/fdr_tail_ratio.png){fig-align="center" height="400"}
-
-::: {.message}
-By symmetry, $L(t)$ can be used to estimate the (unobserved) false discoveries in $R(t)$.
-:::
-
----
-
-### FDR Estimation
-
-For a target FDR $q$, pick the smallest (most liberal) threshold where the
-estimated false discovery proportion is controlled,
-
-$$
-\begin{align*}
-   t_* &= \min\Big\{t\in T:\ \frac{1+|L(t)|}{|R(t)|\vee 1}\le q\Big\} \\
-   S&=R(t_*).
-\end{align*}
-$$
-
----
-
-### Intuition
-
-With this spatial null, ClusterDE null filters out genes with smooth variation
-across boundaries. This helps us concentrate on more promising follow-up
-experiments.
-
-![](figures/clusterde_illustrate_spatial.png)
-
----
-
-
-### Benchmarking: Microbiome Network Inference
-
-1. Benchmarking methods for microbiome network inference is challenging. We
-can't directly observe microbe-microbe interactions, which stands in the way of
-ground truth labeling.
-
-1. We use the following choices in the design of our simulation,
-
-    - **Template**: American Gut Project (261 samples, 45 most abundant taxa)
-    - **Estimator**: Zero-Inflated Negative Binomial Copula
-    - **Goodness-of-Fit**: Graphical Checks
-    - **Ground Truth**: Copula correlation matrix
-    - **Summarization**: Estimated vs. ground-truth correlation
-
----
-
-### Simulation Mechanism
-
-Here are samples from the Zero-Inflated Negative Binomial Copula with the
-covariates `~ log(sequencing_depth) + BMI`. Each panel compares real vs.
-simulated data for one taxon.
-
-::: {style="text-align: center;"}
-<img src="figures/zinb_marginals.png" width=700/>
-:::
-
----
-
-### Estimated Correlation
-
-The resulting correlation estimate lacks substantial banding or blocks. We can
-also sanity check some of the highly correlated pairs.
-
-:::: {.columns}
-::: {.column width="50%"}
-<img src="figures/estimated_correlation.png" width=900/>
-:::
-::: {.column width="50%"}
-<img src="figures/correlated_pair.png" width=400/>
-:::
-::::
-
----
-
-### Establishing Ground Truth
-
-To create a basis for methods comparison, we modified the ZINB copula to use a
-block correlation matrix with varying intra-block correlation strength.
-
-::: {style="text-align: center;"}
-  <img src="figures/ground_truth_corr.png" width=450/>
-:::
-
----
-
-### Methods Comparison
-
-We compared SpiecEasi [@Kurtz2015-tf], a method designed for microbiome networks,
-with the Ledoit-Wolf estimator [@Ledoit2004] on $\log\left(1 + x\right)$ transformed counts.
-
-::: {style="text-align: center;"}
-  <img src="figures/comparison_difference.png" width=800/>
-:::
-
----
-
-### Methods Comparison
-
-We compared SpiecEasi [@Kurtz2015-tf], a method designed for microbiome networks,
-with the Ledoit-Wolf estimator [@Ledoit2004] on $\log\left(1 + x\right)$ transformed counts.
-
-::: {style="text-align: center;"}
-  <img src="figures/correlation_comparison_scatter.png" width=700/>
-:::
-
----
-
-### Generalizing
-
-In our review, we consider a wider range of underlying correlation matrices.
-
-::: {style="text-align: center;"}
-  <img src="figures/network_comparison.png" width=1200/>
-:::
-
----
-
 ### Data Analysis Controversy [@retraction2024]
 
 ::: {style="text-align: center;"}
@@ -1053,10 +575,392 @@ cancer types. Then again, this simulation is quite unrealistic.
 
 ---
 
+
+### Challenges
+
+Simulation interfaces often suffer from what researchers in human-computer interfaces call interaction gulfs [@Hutchins1985-oz].
+It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.
+
+::: {style="text-align: center;"}
+<img src="figures/interaction_gulfs.png" width=800/>
+:::
+
+---
+
+<g style="font-size: 36px">
+<b>Main Idea: Apply interactive computing principles to multi-omics simulation.</b>
+</g>
+<br/>
+<br/>
+
+<img class="inline-icon" src="figures/Lego_Brick_4.svg" width="50" alt=""/> <span style="color:#025E73">Modularity</span>: We should be able to build
+problem-specific simulators by composing simple pieces.
+
+<img class="inline-icon" src="figures/computer_mouse.png" width="35" alt=""/> <span style="color:#D94E4E">Interactivity</span>: We should give domain
+researchers agency in designing, evaluating, and modifying statistical
+hypotheses.
+
+<img class="inline-icon" src="figures/speech_bubbles.png" width="70" alt=""/> <span style="color:#378C5C">Cooperation</span>: Science is a social activity, and good
+tools  allow researchers to build upon one another's work.
+
+---
+
+### Nouns & Verbs
+
+We can break the interface design question into two parts.
+
+1. **Data Structures**: How can we represent the simulator in a way that is both
+transparent to a human and precise enough for a computer?
+
+1. **Operations**: How can we encourage users to study and tinker with the data
+structures?
+
+If the resulting grammar is expressive enough, then researchers will be able to
+solve problems we may not have anticipated.
+
+```{r, read_data, echo = FALSE}
+#sce <- readRDS(url("https://go.wisc.edu/77uf3h"))[1:10, ]
+sce <- readRDS("data/PANCREAS_sce.rds")
+```
+
+---
+
+### Verbs: <span style="color:#025E73">Nullify</span>
+
+1. This example is from a longitudinal microbiome study about the proteins
+present in a mouse model of Huntington's Disease [@kong2020microbiome].
+2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
+
+:::: {.columns}
+::: {.column width="75%"}
+<img src="figures/nulls_unaltered.png"/>
+:::
+::: {.column width="25%"}
+<img src="figures/pairwise_cors.png"/>
+:::
+::::
+
+---
+
+### Verbs: <span style="color:#025E73">Nullify</span>
+
+1. This example is from a longitudinal microbiome study about the proteins
+present in a mouse model of Huntington's Disease
+[@kong2020microbiome].
+2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
+
+:::: {.columns}
+::: {.column width="75%"}
+<img src="figures/altered_ns.png"/>
+:::
+::: {.column width="25%"}
+<img src="figures/pairwise_cors_altered.png"/>
+:::
+::::
+
+---
+
+### Verbs: <span style="color:#025E73">Join</span>
+
+We make it possible to combine simulators like Lego blocks.
+
+```{python illustrate_joins, echo = TRUE, eval = FALSE}
+models = {
+    "rna": simulators.SpatialNegBinCopula(mean_formula="~ cell_type", **spatial_settings),
+    "methyl": simulators.SpatialBernoulliCopula(mean_formula="~ cell_type", **spatial_settings),
+}
+```
+
+<img src="figures/simulator_join_motivation.png"/>
+
+---
+
+### Verbs: <span style="color:#025E73">Join</span>
+
+This can be done by conditioning them on shared latent structure.  We can plug
+in different data integration methods (here we use scJoint).
+
+```{python join_simulators, echo = TRUE, eval = FALSE}
+integrator = ScJointIntegrator()
+joint = simulators.shared_latent(models, integrator=integrator)
+joint.fit(training)
+```
+
+::: {style="text-align: center;"}
+<img src="figures/simulator_join.png" width = 1200/>
+:::
+
+---
+
+
+### Articulating Hypotheses: Spatial Domains
+
+The domain detection problem has attracted substantial interest in spatial omics
+[@Cai2026]. The goals are to,
+
+- Identify the spatial regions with shared gene expression patterns.
+- Look for those genes that are differentially expressed between them.
+
+![](figures/spatial_de_example.png)
+
+---
+
+### Selection Bias
+
+This procedure suffers from selection bias, which can be seen even in toy data [@Gao2022; @JMLR:v24:22-0371].
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figures/s05_selection_bias_scatter.png){fig-align="center" height="440"}
+:::
+::: {.column width="50%"}
+![](figures/s05_pvalue_hist.png){fig-align="center" height="290"}
+:::
+::::
+
+---
+
+### Null vs. Alternative Hypotheses
+
+This is a setting where simulation helps clarify the null hypothesis.
+
+![](figures/clusterde_sketches/pc_clusters.png){fig-align="center" height="350"}
+
+$H_0$: All cells belong to one population and there are no marker genes.
+
+$H_1$: Real clusters are present and we should report their marker genes.
+
+---
+
+### Null vs. Alternative Hypotheses
+
+This is a setting where simulation helps clarify the null hypothesis.
+
+![](figures/clusterde_sketches/ridgelines.png){fig-align="center" height="350"}
+
+$H_0$: All cells belong to one population and there are no marker genes.
+
+$H_1$: Real clusters are present and we should report their marker genes.
+
+---
+
+### Null vs. Alternative Hypotheses
+
+The spatial analog is similar.
+
+::: {.columns}
+::: {.column width="50%"}
+![](figures/clusterde_sketches/spatial_smooth.png){fig-align="center" height="350"}
+:::
+::: {.column width="50%"}
+![](figures/clusterde_sketches/spatial_boundary.png){fig-align="center" height="350"}
+:::
+:::
+
+$H_0$: All cells belong to a smoothly varying tissue gradient.
+
+$H_1$: There are sharp expression differences driven by specific genes.
+
+---
+
+### ClusterDE Overview
+
+The main idea is to apply the cluster + test workflow to a control dataset
+simulated under the null. We can use that to calibrate conclusions on the real
+data.
+
+![](figures/clusterde_sketches/overview.png){fig-align="center" height="400"}
+
+---
+
+### <span style="color:#025E73">$P_0$</span>: Transcriptomic Assays
+
+![](figures/clusterde_sketches/ridgelines.png){fig-align="center" height="420"}
+
+---
+
+### <span style="color:#025E73">$P_0$</span>: Transcriptomic Assays
+
+_Gene-level model_
+
+$$
+\begin{array}{rcrcl}
+{\color{#025E73}P_0}: \; X_{ng}\sim \mathrm{NB}(\mu_g,\varphi_g)
+  & \qquad & \mathbb E[X_{ng}] & = & \mu_g \\
+  & & \mathrm{Var}(X_{ng}) & = & \mu_g+\varphi_g\mu_g^2
+\end{array}
+$$
+
+_Gene-gene dependence_
+
+$$
+z_n\overset{iid}{\sim}N_G(0,R),\qquad
+X_{ng}=F_g^{-1}\big(\Phi(z_{ng})\big)
+$$
+
+where $F_g$ is the $\mathrm{NB}(\mu_g,\varphi_g)$ cumulative distribution
+function and $\Phi$ is the analog for the standard normal.
+
+---
+
+### <span style="color:#025E73">$P_0$</span>: Spatial Data
+
+![](figures/clusterde_sketches/spatial_smooth.png){fig-align="center" height="300"}
+
+\begin{align*}
+{\color{#025E73}P_0}:\quad
+X_{ng}\sim &\mathrm{NB}(\mu_{ng},\varphi_g) \\
+&\log\mu_{ng}=\beta_g+\underbrace{f_g(z_n)}_{\text{smooth}}
+\end{align*}
+Here $z_n=(x_n,y_n)$ es cell $n$'s location.
+
+---
+
+### <span style="color:#558f55">Test Statistics</span>
+
+Large statistics $s_g$ indicate that gene $g$ has a large expression difference across clusters.
+
+$$
+{\color{#558f55}s_g}(X)=-\log p_g(X)
+\qquad\qquad
+{\color{#558f55}s_g}({\color{#025E73}X^0})=-\log p_g({\color{#025E73}X^0})
+$$
+
+Here is pseudocode for the cluster-then-test procedure,
+
+::: {.centered-code}
+```
+test_statistics(X):
+    labels <- cluster(X)               # e.g., k-means with k = 2
+    for each gene g:
+        p_g <- test(X[, g] ~ labels)   # e.g., t-test
+        s_g <- -log(p_g)
+    return [s_1, ..., s_G]
+
+s(X) = test_statistics(X)     # real data
+s(X0) = test_statistics(X0)   # synthetic null
+```
+:::
+
+---
+
+### <span style="color:#D94E4E">Contrast Scores</span>
+
+:::: {.columns}
+::: {.column width="45%"}
+![](figures/clusterde_sketches/score_comparison.png){fig-align="center" height="480"}
+:::
+::: {.column width="55%"}
+The contrast score measures how much the statistic changes between the null and
+the real data.
+
+$$
+{\color{#D94E4E}D_g}={\color{#558f55}s_g}(X)-{\color{#558f55}s_g}({\color{#025E73}X^0})
+$$
+:::
+::::
+
+---
+
+### <span style="color:#14548C">FDR Estimation</span>
+
+For $t>0$, set
+
+$$
+R(t)=\{g:{\color{#D94E4E}D_g}\ge t\},\qquad L(t)=\{g:{\color{#D94E4E}D_g}\le-t\}.
+$$
+
+:::: {.columns}
+::: {.column width="45%"}
+$R(t)$ are the set of rejected genes. Under symmetry of the null, we can
+estimate the number of false discoveries using the tail area $|L(t)|$.
+:::
+::: {.column width="55%"}
+![Null genes (black), real signal (blue)](figures/clusterde_sketches/contrast_tails.png){fig-align="center" height="300"}
+:::
+::::
+
+---
+
+### <span style="color:#14548C">FDR Estimation</span>
+
+![](figures/clusterde_sketches/fdr_symmetry.png){fig-align="center" height="300"}
+
+::: {.message}
+By symmetry, $L(t)$ can be used to estimate the (unobserved) false discoveries in $R(t)$.
+:::
+
+---
+
+### <span style="color:#14548C">FDR Estimation</span>
+
+For a target FDR $q$, pick the smallest (most liberal) threshold where the
+estimated false discovery proportion is controlled,
+
+![](figures/clusterde_sketches/fdr_cutoff_arrow.png){fig-align="center" height="250"}
+
+$$
+\begin{align*}
+   t^{\ast} &= \min\Big\{t\in T:\ \frac{1+|L(t)|}{|R(t)|\vee 1}\le q\Big\} \\
+   S&=R(t^*).
+\end{align*}
+$$
+
+---
+
+### Examples
+
+With this spatial null, ClusterDE null filters out genes with smooth variation
+across boundaries. This helps us concentrate on more promising follow-up
+experiments.
+
+![](figures/clusterde_illustrate_spatial.png)
+
+---
+
+### Examples
+
+[@Oliveira2025] gathered spatial expression data from colorectal cancer samples.
+Their goal was to understand how expression varies across the tumor
+microenvironment.
+
+![](figures/s17_crc_celltypes.png){fig-align="center"}
+
+---
+
+### Marker Genes
+
+![](figures/s20_pair_regions.png){fig-align="center"}
+
+If we apply a naive Wilcoxon test (+ Benjamini Hochberg adjustment), we identify
+129 marker genes differentiating domains 3 and 7 across 4,760 bins in spatially
+adjacent components (FDR 5%).
+
+---
+
+### ClusterDE Selected Gene
+
+![](figures/s23_selected_gene.png){fig-align="center" height="430"}
+
+ClusterDE selects **IGKC** (`ENSG00000211592`) for higher expression in domain 3 than 7.
+
+---
+
+### Naive Selected Genes
+
+![](figures/s24_naive_only_genes.png){fig-align="center" height="430"}
+
+These are four randomly chosen significant genes from the baseline approach. It
+allows many more very sparse genes to pass through, which can make follow-up
+challenging.
+
+---
+
 ### Software and Resources
 
 All the examples I discussed today can be run from online tutorials:
 
+  * scDesigner simulation package ([https://go.wisc.edu/oj91t9](https://go.wisc.edu/oj91t9))
   * Simulation for Microbiome Analysis ([go.wisc.edu/wnj5p9](https://go.wisc.edu/wnj5p9))
   * Generative Models Examples ([go.wisc.edu/ax73qb](https://go.wisc.edu/ax73qb))
 
