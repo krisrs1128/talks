@@ -352,8 +352,14 @@
 </section>
 <section class="slide level2">
 
+<h3 id="interactions-3">Interactions</h3>
+<p>We can use a search bar to look up groups we care about in advance.</p>
+<video id="video_shortcode_videojs_video4" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/search.mp4"></video>
+</section>
+<section class="slide level2">
+
 <h3 id="pseudobulk-data">Pseudobulk Data</h3>
-<p>This idea works whenever you cared about hierarchically organized compositions, like this COVID-19 immunology data from <span class="citation" data-cites="Su2020">Su et al. (<a href="" role="doc-biblioref" onclick="return false;">2020</a>)</span>.</p>
+<p>This idea works whenever you care about hierarchically organized compositions, like this COVID-19 immunology data from <span class="citation" data-cites="Su2020">Su et al. (<a href="" role="doc-biblioref" onclick="return false;">2020</a>)</span>.</p>
 
 <img data-src="figures/phylobar-immunology.png" class="r-stretch"></section>
 <section class="slide level2">
@@ -528,8 +534,8 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <h3 id="why-simulate">Why Simulate?</h3>
 <p>Simulation provides ground truth that can help make important decisions in a data analysis <span class="citation" data-cites="Sankaran2023 Sankaran2024-gb">(<a href="" role="doc-biblioref" onclick="return false;">Sankaran and Holmes 2023</a>; <a href="" role="doc-biblioref" onclick="return false;">Sankaran et al. 2024</a>)</span>. <br></p>
 <p><img class="inline-icon" src="figures/noun-labs-99456.png" width="40" alt=""> <strong>Design experiments</strong> that have high power to detect subtle signals.</p>
-<p><img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""> <strong>Articulate hypotheses</strong> that are hard to express mathematically.</p>
 <p><img class="inline-icon" src="figures/noun-benchmark-7569457.png" width="40" alt=""> <strong>Benchmark methods</strong> and identify gaps in the literature.</p>
+<p><img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""> <strong>Sanity check</strong> analyses that are difficult to verify from first principles.</p>
 <p><br> It’s worthwhile to treat simulation design with the same formality as methods development.</p>
 </section>
 <section class="slide level2">
@@ -538,7 +544,7 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <div style="text-align: center;">
 <p><img src="figures/retraction.png"></p>
 </div>
-<p>In June 2024, <em>Nature</em> retracted a paper <span class="citation" data-cites="Poore2020">(<a href="" role="doc-biblioref" onclick="return false;">Poore et al. 2020</a>)</span> that claimed identify microbiome signatures of cancer. This came after one year’s worth of debate <span class="citation" data-cites="Gihawi2023 SepichPoore2023 SepichPoore2024">(<a href="" role="doc-biblioref" onclick="return false;">Gihawi et al. 2023</a>; <a href="" role="doc-biblioref" onclick="return false;">Sepich-Poore et al. 2023</a>, <a href="" role="doc-biblioref" onclick="return false;">2024</a>)</span> about the data analysis.</p>
+<p>In June 2024, <em>Nature</em> retracted a paper <span class="citation" data-cites="Poore2020">(<a href="" role="doc-biblioref" onclick="return false;">Poore et al. 2020</a>)</span> that claimed to identify microbiome signatures of cancer. This came after one year’s worth of debate <span class="citation" data-cites="Gihawi2023 SepichPoore2023 SepichPoore2024">(<a href="" role="doc-biblioref" onclick="return false;">Gihawi et al. 2023</a>; <a href="" role="doc-biblioref" onclick="return false;">Sepich-Poore et al. 2023</a>, <a href="" role="doc-biblioref" onclick="return false;">2024</a>)</span> about the data analysis.</p>
 </section>
 <section class="slide level2">
 
@@ -551,7 +557,7 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 <section class="slide level2">
 
 <h3 id="simulation-to-resolve-controversy">Simulation to Resolve Controversy</h3>
-<p>Gerry Tonkin-Hill has an excellent re-analysis <span class="citation" data-cites="githubGitHubGtonkinhillTCGA_analysis">(<a href="" role="doc-biblioref" onclick="return false;">Tonkin-Hill 2023</a>)</span> of the data from <span class="citation" data-cites="Poore2020">(<a href="" role="doc-biblioref" onclick="return false;">Poore et al. 2020</a>)</span> which sheds light what was likely the source of the phantom signals. The first part is a simulation.</p>
+<p>Gerry Tonkin-Hill has an excellent re-analysis <span class="citation" data-cites="githubGitHubGtonkinhillTCGA_analysis">(<a href="" role="doc-biblioref" onclick="return false;">Tonkin-Hill 2023</a>)</span> of the data from <span class="citation" data-cites="Poore2020">(<a href="" role="doc-biblioref" onclick="return false;">Poore et al. 2020</a>)</span> which sheds light on what was likely the source of the phantom signals. The first part is a simulation.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><img src="figures/gth_sim1.png"></p>
@@ -592,85 +598,7 @@ x_{i} \sim \frac{1}{2}\mathcal{N}\left(0, 10\right) + \frac{1}{2}\mathcal{N}\lef
 </section>
 <section class="slide level2">
 
-<h3 id="challenges-2">Challenges</h3>
-<p>Simulation interfaces often suffer from what researchers in human-computer interfaces call interaction gulfs <span class="citation" data-cites="Hutchins1985-oz">(<a href="" role="doc-biblioref" onclick="return false;">Hutchins et al. 1985</a>)</span>. It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.</p>
-<div style="text-align: center;">
-<p><img src="figures/interaction_gulfs.png" width="800/"></p>
-</div>
-</section>
-<section class="slide level2">
-
-<p><g style="font-size: 36px"> <b>Main Idea: Apply interactive computing principles to multi-omics simulation.</b> </g> <br> <br></p>
-<p><img class="inline-icon" src="figures/Lego_Brick_4.svg" width="50" alt=""> <span style="color:#025E73">Modularity</span>: We should be able to build problem-specific simulators by composing simple pieces.</p>
-<p><img class="inline-icon" src="figures/computer_mouse.png" width="35" alt=""> <span style="color:#D94E4E">Interactivity</span>: We should give domain researchers agency in designing, evaluating, and modifying statistical hypotheses.</p>
-<p><img class="inline-icon" src="figures/speech_bubbles.png" width="70" alt=""> <span style="color:#378C5C">Cooperation</span>: Science is a social activity, and good tools allow researchers to build upon one another’s work.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="nouns-verbs">Nouns &amp; Verbs</h3>
-<p>We can break the interface design question into two parts.</p>
-<ol type="1">
-<li><p><strong>Data Structures</strong>: How can we represent the simulator in a way that is both transparent to a human and precise enough for a computer?</p></li>
-<li><p><strong>Operations</strong>: How can we encourage users to study and tinker with the data structures?</p></li>
-</ol>
-<p>If the resulting grammar is expressive enough, then researchers will be able to solve problems we may not have anticipated.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="verbs-nullify">Verbs: <span style="color:#025E73">Nullify</span></h3>
-<ol type="1">
-<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
-<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
-</ol>
-<div class="columns">
-<div class="column" style="width:75%;">
-<p><img src="figures/nulls_unaltered.png"></p>
-</div><div class="column" style="width:25%;">
-<p><img src="figures/pairwise_cors.png"></p>
-</div></div>
-</section>
-<section class="slide level2">
-
-<h3 id="verbs-nullify-1">Verbs: <span style="color:#025E73">Nullify</span></h3>
-<ol type="1">
-<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
-<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
-</ol>
-<div class="columns">
-<div class="column" style="width:75%;">
-<p><img src="figures/altered_ns.png"></p>
-</div><div class="column" style="width:25%;">
-<p><img src="figures/pairwise_cors_altered.png"></p>
-</div></div>
-</section>
-<section class="slide level2">
-
-<h3 id="verbs-join">Verbs: <span style="color:#025E73">Join</span></h3>
-<p>We make it possible to combine simulators like Lego blocks.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a>models <span class="op">=</span> {</span>
-<span id="cb1-2"><a href=""></a>    <span class="st">"rna"</span>: simulators.SpatialNegBinCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>, <span class="op">**</span>spatial_settings),</span>
-<span id="cb1-3"><a href=""></a>    <span class="st">"methyl"</span>: simulators.SpatialBernoulliCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>, <span class="op">**</span>spatial_settings),</span>
-<span id="cb1-4"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-
-<img src="figures/simulator_join_motivation.png" class="r-stretch"></section>
-<section class="slide level2">
-
-<h3 id="verbs-join-1">Verbs: <span style="color:#025E73">Join</span></h3>
-<p>This can be done by conditioning them on shared latent structure. We can plug in different data integration methods (here we use scJoint).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>integrator <span class="op">=</span> ScJointIntegrator()</span>
-<span id="cb2-2"><a href=""></a>joint <span class="op">=</span> simulators.shared_latent(models, integrator<span class="op">=</span>integrator)</span>
-<span id="cb2-3"><a href=""></a>joint.fit(training)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div style="text-align: center;">
-<p><img src="figures/simulator_join.png" width="1200/"></p>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="articulating-hypotheses-spatial-domains">Articulating Hypotheses: Spatial Domains</h3>
+<h3 id="sanity-checks-spatial-domains">Sanity Checks: Spatial Domains</h3>
 <p>The domain detection problem has attracted substantial interest in spatial omics <span class="citation" data-cites="Cai2026">(<a href="" role="doc-biblioref" onclick="return false;">Cai et al. 2026</a>)</span>. The goals are to,</p>
 <ul>
 <li>Identify the spatial regions with shared gene expression patterns.</li>
@@ -791,12 +719,12 @@ X_{ng}=F_g^{-1}\big(\Phi(z_{ng})\big)
 {\color{#025E73}P_0}:\quad
 X_{ng}\sim &amp;\mathrm{NB}(\mu_{ng},\varphi_g) \\
 &amp;\log\mu_{ng}=\beta_g+\underbrace{f_g(z_n)}_{\text{smooth}}
-\end{align*}\]</span> Here <span class="math inline">\(z_n=(x_n,y_n)\)</span> es cell <span class="math inline">\(n\)</span>’s location.</p>
+\end{align*}\]</span> Here <span class="math inline">\(z_n=(x_n,y_n)\)</span> is cell <span class="math inline">\(n\)</span>’s location.</p>
 </section>
 <section class="slide level2">
 
-<h3 id="test-statistics"><span style="color:#558f55">Test Statistics</span></h3>
-<p>Large statistics <span class="math inline">\(s_g\)</span> indicate that gene <span class="math inline">\(g\)</span> has a large expression difference across clusters.</p>
+<h3 id="scores"><span style="color:#558f55">Scores</span></h3>
+<p>Large scores <span class="math inline">\(s_g\)</span> indicate that gene <span class="math inline">\(g\)</span> has a large expression difference across clusters.</p>
 <p><span class="math display">\[
 {\color{#558f55}s_g}(X)=-\log p_g(X)
 \qquad\qquad
@@ -804,20 +732,20 @@ X_{ng}\sim &amp;\mathrm{NB}(\mu_{ng},\varphi_g) \\
 \]</span></p>
 <p>Here is pseudocode for the cluster-then-test procedure,</p>
 <div class="centered-code">
-<pre><code>test_statistics(X):
+<pre><code>scores(X):
     labels &lt;- cluster(X)               # e.g., k-means with k = 2
     for each gene g:
         p_g &lt;- test(X[, g] ~ labels)   # e.g., t-test
         s_g &lt;- -log(p_g)
     return [s_1, ..., s_G]
 
-s(X) = test_statistics(X)     # real data
-s(X0) = test_statistics(X0)   # synthetic null</code></pre>
+s(X) = scores(X)     # real data
+s(X0) = scores(X0)   # synthetic null</code></pre>
 </div>
 </section>
 <section class="slide level2">
 
-<h3 id="contrast-scores"><span style="color:#D94E4E">Contrast Scores</span></h3>
+<h3 id="contrast-statistics"><span style="color:#D94E4E">Contrast Statistics</span></h3>
 <div class="columns">
 <div class="column" style="width:45%;">
 <div class="quarto-figure quarto-figure-center">
@@ -826,7 +754,7 @@ s(X0) = test_statistics(X0)   # synthetic null</code></pre>
 </figure>
 </div>
 </div><div class="column" style="width:55%;">
-<p>The contrast score measures how much the statistic changes between the null and the real data.</p>
+<p>The contrast statistics measures how much the scores changes between the null and the real data.</p>
 <p><span class="math display">\[
 {\color{#D94E4E}D_g}={\color{#558f55}s_g}(X)-{\color{#558f55}s_g}({\color{#025E73}X^0})
 \]</span></p>
@@ -899,16 +827,6 @@ R(t)=\{g:{\color{#D94E4E}D_g}\ge t\},\qquad L(t)=\{g:{\color{#D94E4E}D_g}\le-t\}
 </section>
 <section class="slide level2">
 
-<h3 id="clusterde-selected-gene">ClusterDE Selected Gene</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="figures/s23_selected_gene.png" class="quarto-figure quarto-figure-center" height="430"></p>
-</figure>
-</div>
-<p>ClusterDE selects <strong>IGKC</strong> (<code>ENSG00000211592</code>) for higher expression in domain 3 than 7.</p>
-</section>
-<section class="slide level2">
-
 <h3 id="naive-selected-genes">Naive Selected Genes</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -919,10 +837,20 @@ R(t)=\{g:{\color{#D94E4E}D_g}\ge t\},\qquad L(t)=\{g:{\color{#D94E4E}D_g}\le-t\}
 </section>
 <section class="slide level2">
 
+<h3 id="clusterde-selected-gene">ClusterDE Selected Gene</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/s23_selected_gene.png" class="quarto-figure quarto-figure-center" height="430"></p>
+</figure>
+</div>
+<p>ClusterDE selects <strong>IGKC</strong> (<code>ENSG00000211592</code>) for higher expression in domain 3 than 7.</p>
+</section>
+<section class="slide level2">
+
 <h3 id="software-and-resources">Software and Resources</h3>
-<p>All the examples I discussed today can be run from online tutorials:</p>
+<p>We are always writing new simulation software and examples.</p>
 <ul>
-<li>scDesigner simulation package (<a href="https://go.wisc.edu/oj91t9">https://go.wisc.edu/oj91t9</a>)</li>
+<li>scDesigner simulation package (<a href="https://go.wisc.edu/oj91t9">go.wisc.edu/oj91t9</a>)</li>
 <li>Simulation for Microbiome Analysis (<a href="https://go.wisc.edu/wnj5p9">go.wisc.edu/wnj5p9</a>)</li>
 <li>Generative Models Examples (<a href="https://go.wisc.edu/ax73qb">go.wisc.edu/ax73qb</a>)</li>
 </ul>
@@ -944,6 +872,273 @@ R(t)=\{g:{\color{#D94E4E}D_g}\ge t\},\qquad L(t)=\{g:{\color{#D94E4E}D_g}\le-t\}
 </section>
 <section class="slide level2">
 
+<h3 id="challenges-2">Challenges</h3>
+<p>Simulation interfaces often suffer from what researchers in human-computer interaction call interaction gulfs <span class="citation" data-cites="Hutchins1985-oz">(<a href="" role="doc-biblioref" onclick="return false;">Edwin L. Hutchins et al. 1985b</a>)</span>. It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.</p>
+<div style="text-align: center;">
+<p><img src="figures/interaction_gulfs.png" width="800/"></p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="nouns-verbs">Nouns &amp; Verbs</h3>
+<p>We can break the interface design question into two parts.</p>
+<ol type="1">
+<li><p><strong>Data Structures</strong>: How can we represent the simulator in a way that is both transparent to a human and precise enough for a computer?</p></li>
+<li><p><strong>Operations</strong>: How can we encourage users to study and tinker with the data structures?</p></li>
+</ol>
+<p>If the resulting grammar is expressive enough, then researchers will be able to solve problems we may not have anticipated.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="verbs-nullify">Verbs: <span style="color:#025E73">Nullify</span></h3>
+<ol type="1">
+<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
+<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
+</ol>
+<div class="columns">
+<div class="column" style="width:75%;">
+<p><img src="figures/nulls_unaltered.png"></p>
+</div><div class="column" style="width:25%;">
+<p><img src="figures/pairwise_cors.png"></p>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="verbs-nullify-1">Verbs: <span style="color:#025E73">Nullify</span></h3>
+<ol type="1">
+<li>This example is from a longitudinal microbiome study about the proteins present in a mouse model of Huntington’s Disease <span class="citation" data-cites="kong2020microbiome">(<a href="" role="doc-biblioref" onclick="return false;">Kong et al. 2020</a>)</span>.</li>
+<li>We can use <code>nullify</code> to define a synthetic null with no disease effect for a known subset of genes.</li>
+</ol>
+<div class="columns">
+<div class="column" style="width:75%;">
+<p><img src="figures/altered_ns.png"></p>
+</div><div class="column" style="width:25%;">
+<p><img src="figures/pairwise_cors_altered.png"></p>
+</div></div>
+</section>
+<section class="slide level2">
+
+<h3 id="verbs-join">Verbs: <span style="color:#025E73">Join</span></h3>
+<p>We make it possible to combine simulators like Lego blocks.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>models <span class="op">=</span> {</span>
+<span id="cb2-2"><a href=""></a>    <span class="st">"rna"</span>: simulators.SpatialNegBinCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>, <span class="op">**</span>spatial_settings),</span>
+<span id="cb2-3"><a href=""></a>    <span class="st">"methyl"</span>: simulators.SpatialBernoulliCopula(mean_formula<span class="op">=</span><span class="st">"~ cell_type"</span>, <span class="op">**</span>spatial_settings),</span>
+<span id="cb2-4"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<img src="figures/simulator_join_motivation.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="verbs-join-1">Verbs: <span style="color:#025E73">Join</span></h3>
+<p>This can be done by conditioning them on shared latent structure. We can plug in different data integration methods (here we use scJoint).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a>integrator <span class="op">=</span> ScJointIntegrator()</span>
+<span id="cb3-2"><a href=""></a>joint <span class="op">=</span> simulators.shared_latent(models, integrator<span class="op">=</span>integrator)</span>
+<span id="cb3-3"><a href=""></a>joint.fit(training)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="text-align: center;">
+<p><img src="figures/simulator_join.png" width="1200/"></p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="rmetric-motivation">RMetric Motivation</h3>
+<p>The RMetric algorithm <span class="citation" data-cites="perrault2006metric mcqueen2016megaman">(<a href="" role="doc-biblioref" onclick="return false;">Perrault-Joncas and Meila 2006</a>; <a href="" role="doc-biblioref" onclick="return false;">McQueen et al. 2016</a>)</span> quantifies distortion geometrically. To motivate the algorithm, consider the distortion induced by mapping the sphere into latitude/longitude coordinates.</p>
+
+<img data-src="figures/sphere_embedding_setup.png" width="800" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="half-sphere-parameterization">Half-Sphere Parameterization</h3>
+<p>Parameterize points on <span class="math inline">\(\mathcal{M}\)</span> using spherical coordinates:</p>
+<p><span class="math display">\[\begin{align*}
+\mathbf{x}\left(p\right) = \left(\cos\varphi\cos\theta, \cos\varphi \sin\theta, \sin\varphi\right)
+\end{align*}\]</span></p>
+<p>The associated (latitude, longitude) embedding is</p>
+<p><span class="math display">\[\begin{align*}
+\mathbf{z}\left(p\right) =
+\left(\theta\left(p\right), \varphi\left(p\right)\right).
+\end{align*}\]</span></p>
+
+<img data-src="figures/sphere_embedding_setup.png" width="800" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="pushforward-metric">Pushforward Metric</h3>
+<p>What does a small step in the embedding space correspond to in <span class="math inline">\(\mathcal{M}\)</span>? The pushforward metric answers this,</p>
+<p><span class="math display">\[\begin{align*}
+g_{ij} = \left\langle \frac{\partial\mathbf{x}}{\partial z^i}, \frac{\partial\mathbf{x}}{\partial z^j}\right\rangle_{\mathbb{R}^3}
+\end{align*}\]</span></p>
+<p>This varies across <span class="math inline">\(p \in \mathcal{M}\)</span> but we suppress it from the notation.</p>
+
+<img data-src="figures/dx_dphi.png" width="800" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="pushforward-metric-1">Pushforward Metric</h3>
+<p>In the sphere example, these derivatives can be directly computed and to obtain,</p>
+<p><span class="math display">\[\begin{align*}
+G = \begin{pmatrix} \cos^2\varphi &amp; 0 \\ 0 &amp; 1 \end{pmatrix}
+\end{align*}\]</span> Near the equator (<span class="math inline">\(\varphi \approx 0\)</span>), a small step in <span class="math inline">\(\theta\)</span> covers more distance than near the north pole (<span class="math inline">\(\varphi \approx \frac{\pi}{2}\)</span>).</p>
+
+<img data-src="figures/dx_dphi.png" width="800" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="dual-pushforward-metric">Dual Pushforward Metric</h3>
+<p>Alternatively, the gradients <span class="math inline">\(\nabla z^i\)</span> of the embedding dimensions also reflect distortion.</p>
+
+<img data-src="figures/gradients_z_theta.png" width="1000" class="r-stretch"><p>Since the level sets of <span class="math inline">\(z^\theta\)</span> become more compressed near the poles, the gradients <span class="math inline">\(\nabla z^\theta\)</span> become larger there.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="dual-pushforward-metric-1">Dual Pushforward Metric</h3>
+<p>Alternatively, the gradients <span class="math inline">\(\nabla z^i\)</span> of the embedding dimensions also reflect distortion.</p>
+
+<img data-src="figures/level_sets_phi.png" width="1000" class="r-stretch"><p>In contrast, the gradients <span class="math inline">\(\nabla z^{\varphi}\)</span> don’t depend on <span class="math inline">\(\varphi\)</span>.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="dual-pushforward-metric-2">Dual Pushforward Metric</h3>
+<p>This gradient information can be stored in the matrix <span class="math inline">\(H\)</span> with elements,</p>
+<p><span class="math display">\[\begin{align*}
+h^{ij} = \langle \nabla z^i, \nabla z^j \rangle_{g_{0}}
+\end{align*}\]</span> where <span class="math inline">\(g_{0}\)</span> is the metric on <span class="math inline">\(\mathcal{M}\)</span> inherited from the ambient space.</p>
+<p><br> <br></p>
+<p><em><span class="math inline">\(H\)</span> is computable from data while <span class="math inline">\(G\)</span> requires an explicit manifold parameterization.</em></p>
+</section>
+<section class="slide level2">
+
+<h3 id="dual-pushforward-metric-3">Dual Pushforward Metric</h3>
+<p>In our running example,</p>
+<p><span class="math display">\[\begin{align*}
+H = \begin{pmatrix} 1/\cos^2\varphi &amp; 0 \\ 0 &amp; 1 \end{pmatrix}
+\end{align*}\]</span></p>
+<p>We can see that <span class="math inline">\(H = G^{-1}\)</span> and that is actually true more generally.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="product-rule-for-laplacians">Product Rule for Laplacians</h3>
+<p>For any <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, the Laplacian <span class="math inline">\(\Delta\)</span> satisfies, <span class="math display">\[\begin{align*}
+\Delta(fg) = f\,\Delta g + g\,\Delta f + 2\langle \nabla f, \nabla g \rangle_{g_{0}}
+\end{align*}\]</span></p>
+<p>Setting <span class="math inline">\(f = z^i\)</span>, <span class="math inline">\(g = z^j\)</span> and rearranging, <span class="math display">\[\begin{align*}
+h^{ij} = \langle \nabla z^i, \nabla z^j \rangle_{g_0} = \frac{1}{2}\left[\Delta(z^i z^j) - z^i\Delta z^j - z^j\Delta z^i\right]
+\end{align*}\]</span></p>
+<p>Since there are methods for estimating <span class="math inline">\(\Delta\)</span> from data <span class="citation" data-cites="Hein2005 Coifman2006">(<a href="" role="doc-biblioref" onclick="return false;">Hein et al. 2005</a>; <a href="" role="doc-biblioref" onclick="return false;">Coifman and Lafon 2006</a>)</span>, we also have a practical method for approximating local distortions <span class="math inline">\(H\)</span>!</p>
+</section>
+<section class="slide level2">
+
+<h3 id="graph-laplacian">Graph Laplacian</h3>
+<p>To compute <span class="math inline">\(L\)</span>, we use the estimator from <span class="citation" data-cites="Coifman2006">(<a href="" role="doc-biblioref" onclick="return false;">Coifman and Lafon 2006</a>)</span>.</p>
+<ol type="1">
+<li><p>Build the kernel matrix <span class="math inline">\(W_{kl} = \exp(-\|X_k - X_l\|^2 / h)\)</span>, where <span class="math inline">\(h\)</span> is a bandwidth hyperparameter.</p></li>
+<li><p>Normalize both columns and rows. <span class="math display">\[\begin{align*}
+D &amp;= \text{diag}(W\mathbf{1}) \qquad \tilde{W} = D^{-1}WD^{-1}  \\
+\tilde{D} &amp;= \text{diag}(\tilde{W}\mathbf{1}) \qquad L = \tilde{D}^{-1}\tilde{W}
+\end{align*}\]</span> Column normalization accounts for differences in sampling density.</p></li>
+</ol>
+</section>
+<section class="slide level2">
+
+<h3 id="derivation-of-g">Derivation of <span class="math inline">\(G\)</span></h3>
+<p>First note that, <span class="math display">\[\begin{align*}
+\frac{\partial\mathbf{x}}{\partial \theta} = \left(-\cos\varphi\sin\theta, \cos\varphi\cos\theta, 0\right).
+\end{align*}\]</span> Therefore, <span class="math display">\[\begin{align*}
+g_{11} &amp;= \left\langle \frac{\partial\mathbf{x}}{\partial \theta}, \frac{\partial\mathbf{x}}{\partial \theta}\right\rangle_{\mathbb{R}^3} \\
+&amp;= \cos^2\varphi\sin^2\theta + \cos^2\varphi\cos^2\theta \\
+&amp;= \cos^2\varphi
+\end{align*}\]</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="derivation-of-h-from-deltaleftfgright">Derivation of <span class="math inline">\(H\)</span> from <span class="math inline">\(\Delta\left(fg\right)\)</span></h3>
+<p>By the product formula with <span class="math inline">\(z^1 = \theta\)</span>: <span class="math display">\[\begin{align*}
+h^{11} = \langle \nabla \theta, \nabla \theta \rangle_{g_0} = \frac{1}{2}\left[\Delta(\theta^2) - 2\theta\Delta\theta\right]
+\end{align*}\]</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="derivation-of-h-from-deltaleftfgright-1">Derivation of <span class="math inline">\(H\)</span> from <span class="math inline">\(\Delta\left(fg\right)\)</span></h3>
+<p>The general formula for the Laplace-Beltrami operator is <span class="math display">\[\Delta f = \frac{1}{\sqrt{\det G}}\sum_{i,j}\frac{\partial}{\partial z^i}\left(\sqrt{\det G}\, g^{ij}\frac{\partial f}{\partial z^j}\right).\]</span></p>
+<p>Since <span class="math inline">\(\det(G) = \cos^2\varphi\)</span> and the off-diagonal <span class="math inline">\(g^{ij}\)</span> are zero, <span class="math display">\[\begin{align*}
+\Delta f = \frac{1}{\cos^2\varphi}\frac{\partial^2 f}{\partial\theta^2} + \frac{1}{\cos\varphi}\frac{\partial}{\partial\varphi}\left(\cos\varphi\frac{\partial f}{\partial\varphi}\right)
+\end{align*}\]</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="derivation-of-h-from-deltaleftfgright-2">Derivation of <span class="math inline">\(H\)</span> from <span class="math inline">\(\Delta\left(fg\right)\)</span></h3>
+<p>We can plug in the choices of <span class="math inline">\(f\)</span> that we care about, <span class="math display">\[\begin{align*}
+\Delta\theta &amp;= 0\\
+\Delta(\theta^2) &amp;= \frac{1}{\cos^2\varphi}\frac{\partial^2(\theta^2)}{\partial\theta^2} = \frac{2}{\cos^2\varphi}
+\end{align*}\]</span></p>
+<p>and then substitute into the formula from 2 slides ago, <span class="math display">\[\begin{align*}
+h^{11} = \frac{1}{2}\left[\frac{2}{\cos^2\varphi} - 2\theta \cdot 0\right] = \frac{1}{\cos^2\varphi}.
+\end{align*}\]</span></p>
+</section>
+<section class="slide level2">
+
+<h3 id="rmetric-implementation">RMetric Implementation</h3>
+<p>Let <span class="math inline">\(z_{k} \in \mathbb{R}^{N}\)</span> be the <span class="math inline">\(k^{th}\)</span> embedding dimension. Let <span class="math inline">\(L\)</span> be the doubly-normalized graph Laplacian <span class="citation" data-cites="Coifman2006">(<a href="" role="doc-biblioref" onclick="return false;">Coifman and Lafon 2006</a>)</span>. Compute</p>
+<p><span class="math display">\[\begin{align*}
+H_{kk'}^{(\cdot)} := \frac{1}{2}\left[L\left(z_{k} \circ z_{k'}\right) - z_{k} \circ \left(L z_{k'}\right) - z_{k'} \circ \left(L z_{k}\right)  \right] \in \mathbb{R}^{N}
+\end{align*}\]</span></p>
+<p>The embedding distortion for sample <span class="math inline">\(n\)</span> is given by <span class="math inline">\(H^{(n)} \in \mathbb{R}^{K
+\times K}\)</span></p>
+
+<img data-src="figures/g_kl.png" width="350" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="interpretation">Interpretation</h3>
+<p>For a <span class="math inline">\(K\)</span>-dimensional embedding map, it returns a collection of matrices <span class="math inline">\(H_{n} \in \mathbb{R}^{K \times K}\)</span> showing how each dimension is dilated or compressed.</p>
+
+<img data-src="figures/manifold_overview.png" class="r-stretch"></section>
+<section class="slide level2">
+
+<h3 id="interpretation-1">Interpretation</h3>
+<p>For a <span class="math inline">\(K\)</span>-dimensional embedding map, it returns a collection of matrices <span class="math inline">\(H_{n} \in \mathbb{R}^{K \times K}\)</span> showing how each dimension is dilated or compressed.</p>
+
+<img data-src="figures/density_shrinks.png" class="r-stretch"><p>In this neighborhood, <span class="math inline">\(H_{n} \approx \begin{pmatrix} 0.5 &amp; 0 \\ 0 &amp; 0.5 \end{pmatrix}\)</span>.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="interpretation-2">Interpretation</h3>
+<p>For a <span class="math inline">\(K\)</span>-dimensional embedding map, it returns a collection of matrices <span class="math inline">\(H_{n} \in \mathbb{R}^{K \times K}\)</span> showing how each dimension is dilated or compressed.</p>
+
+<img data-src="figures/density_stretch.png" class="r-stretch"><p>In this neighborhood <span class="math inline">\(H_{n} \approx \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 0.5 \end{pmatrix}\)</span>.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="interpretation-3">Interpretation</h3>
+<p>For a <span class="math inline">\(K\)</span>-dimensional embedding map, it returns a collection of matrices <span class="math inline">\(H_{n} \in \mathbb{R}^{K \times K}\)</span> showing how each dimension is dilated or compressed.</p>
+
+<img data-src="figures/embedding_shear.png" class="r-stretch"><p>In this neighborhood, <span class="math inline">\(H_{n} \approx \begin{pmatrix} 0.7 &amp; 0.2 \\ 0.2 &amp; 0.6 \end{pmatrix}\)</span>.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="interaction-gulfs">Interaction Gulfs</h3>
+<p>There are two classic challenges in interactive interfaces <span class="citation" data-cites="Hutchins1985">(<a href="" role="doc-biblioref" onclick="return false;">Edwin L. Hutchins et al. 1985a</a>)</span>,</p>
+<ul>
+<li>Gulf of Execution: The gap between what you want to do and how you specify it in the system.</li>
+</ul>
+
+<img data-src="figures/interaction_gulfs.png" width="600" class="r-stretch"><p>These challenges also apply to interactive data analysis.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="interaction-gulfs-1">Interaction Gulfs</h3>
+<p>There are two classic challenges in interactive interfaces <span class="citation" data-cites="Hutchins1985">(<a href="" role="doc-biblioref" onclick="return false;">Edwin L. Hutchins et al. 1985a</a>)</span>,</p>
+<ul>
+<li>Gulf of Evaluation: The gap between what the system shows you and an understanding of what it represents.</li>
+</ul>
+
+<img data-src="figures/interaction_gulfs.png" width="600" class="r-stretch"><p>These challenges also apply to interactive data analysis.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="comparison-with-loo-map">Comparison with LOO-map</h3>
+<p>The stability-based algorithm <span class="citation" data-cites="Liu2025">(<a href="" role="doc-biblioref" onclick="return false;">Liu et al. 2025</a>)</span> gives a similar interpretation. But the visual encoding is more subtle, and the leave-one-out approach is time consuming even with approximations.</p>
+
+<img data-src="figures/p_scores_0.5.png" width="600" class="r-stretch"></section>
+<section class="slide level2">
+
 
 <div id="refs-1" class="references csl-bib-body" role="list">
 <div id="ref-microbiomeviz" class="csl-entry" role="listitem">
@@ -958,6 +1153,9 @@ Cai, Peiying, Mark D. Robinson, and Simone Tiberi. 2026. <span>“<span>DESpace2
 <div id="ref-JMLR:v24:22-0371" class="csl-entry" role="listitem">
 Chen, Yiqun T., and Daniela M. Witten. 2023. <span>“Selective Inference for k-Means Clustering.”</span> <em>Journal of Machine Learning Research</em> 24 (152): 1–41. <a href="http://jmlr.org/papers/v24/22-0371.html">http://jmlr.org/papers/v24/22-0371.html</a>.
 </div>
+<div id="ref-Coifman2006" class="csl-entry" role="listitem">
+Coifman, Ronald R., and Stéphane Lafon. 2006. <span>“Diffusion Maps.”</span> <em>Applied and Computational Harmonic Analysis</em> 21 (1): 5–30. <a href="https://doi.org/10.1016/j.acha.2006.04.006">https://doi.org/10.1016/j.acha.2006.04.006</a>.
+</div>
 <div id="ref-Gao2022" class="csl-entry" role="listitem">
 Gao, Lucy L., Jacob Bien, and Daniela Witten. 2022. <span>“Selective Inference for Hierarchical Clustering.”</span> <em>Journal of the American Statistical Association</em> 119 (545): 332–42. <a href="https://doi.org/10.1080/01621459.2022.2116331">https://doi.org/10.1080/01621459.2022.2116331</a>.
 </div>
@@ -967,12 +1165,24 @@ Gihawi, Abraham, Yuchen Ge, Jennifer Lu, et al. 2023. <span>“Major Data Analys
 <div id="ref-heer2010crowdsourcing" class="csl-entry" role="listitem">
 Heer, Jeffrey, and Michael Bostock. 2010. <span>“Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design.”</span> <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em>, 203–12.
 </div>
+<div id="ref-Hein2005" class="csl-entry" role="listitem">
+Hein, Matthias, Jean-Yves Audibert, and Ulrike von Luxburg. 2005. <span>“From Graphs to Manifolds – Weak and Strong Pointwise Consistency of Graph Laplacians.”</span> In <em>Learning Theory</em>. Springer Berlin Heidelberg. <a href="https://doi.org/10.1007/11503415_32">https://doi.org/10.1007/11503415_32</a>.
+</div>
+<div id="ref-Hutchins1985" class="csl-entry" role="listitem">
+Hutchins, Edwin L., James D. Hollan, and Donald A. Norman. 1985a. <span>“Direct Manipulation Interfaces.”</span> <em>Human–Computer Interaction</em> 1 (4): 311–38. <a href="https://doi.org/10.1207/s15327051hci0104_2">https://doi.org/10.1207/s15327051hci0104_2</a>.
+</div>
 <div id="ref-Hutchins1985-oz" class="csl-entry" role="listitem">
-Hutchins, Edwin L, James D Hollan, and Donald A Norman. 1985. <span>“Direct Manipulation Interfaces.”</span> <em>Hum.-Comput. Interact.</em> 1 (4): 311–38.
+Hutchins, Edwin L, James D Hollan, and Donald A Norman. 1985b. <span>“Direct Manipulation Interfaces.”</span> <em>Hum.-Comput. Interact.</em> 1 (4): 311–38.
 </div>
 <div id="ref-simplystatisticsSimplyStatistics" class="csl-entry" role="listitem">
 Irizarry, Rafael. 2024. <em><span>S</span>imply <span>S</span>tatistics: <span>B</span>iologists, Stop Putting <span>U</span><span>M</span><span>A</span><span>P</span> Plots in Your Papers — Simplystatistics.org</em>. <a href="https://simplystatistics.org/posts/2024-12-23-biologists-stop-including-umap-plots-in-your-papers/" class="uri">Https://simplystatistics.org/posts/2024-12-23-biologists-stop-including-umap-plots-in-your-papers/</a>.
 </div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3>References (cont.)</h3>
+<div id="refs-2" class="references csl-bib-body" role="list">
 <div id="ref-Kobak2021" class="csl-entry" role="listitem">
 Kobak, Dmitry, and George C. Linderman. 2021. <span>“Initialization Is Critical for Preserving Global Data Structure in Both t-SNE and UMAP.”</span> <em>Nature Biotechnology</em> 39 (2): 156–57. <a href="https://doi.org/10.1038/s41587-020-00809-z">https://doi.org/10.1038/s41587-020-00809-z</a>.
 </div>
@@ -982,12 +1192,6 @@ Kong, Geraldine, Kim-Anh Lê Cao, Louise M Judd, ShanShan Li, Thibault Renoir, a
 <div id="ref-Kozlov2024" class="csl-entry" role="listitem">
 Kozlov, Max. 2024. <span>“<span>‘All of Us’</span> Genetics Chart Stirs Unease over Controversial Depiction of Race.”</span> <em>Nature</em>, ahead of print, February. <a href="https://doi.org/10.1038/d41586-024-00568-w">https://doi.org/10.1038/d41586-024-00568-w</a>.
 </div>
-</div>
-</section>
-<section class="slide level2">
-
-<h3>References (cont.)</h3>
-<div id="refs-2" class="references csl-bib-body" role="list">
 <div id="ref-Kuo2025" class="csl-entry" role="listitem">
 Kuo, Megan, Kim-Anh Lê Cao, Saritha Kodikara, Jiadong Mao, and Kris Sankaran. 2025. <em>Phylobar: An r Package for Multiresolution Compositional Barplots in Omics Studies</em>. November. <a href="https://doi.org/10.1101/2025.11.05.686662">https://doi.org/10.1101/2025.11.05.686662</a>.
 </div>
@@ -996,6 +1200,9 @@ Laskowski, Piotr H. 1989. <span>“The Traditional and Modern Look at Tissot’s
 </div>
 <div id="ref-Liu2025" class="csl-entry" role="listitem">
 Liu, Zhexuan, Rong Ma, and Yiqiao Zhong. 2025. <span>“Assessing and Improving Reliability of Neighbor Embedding Methods: A Map-Continuity Perspective.”</span> <em>Nature Communications</em> 16 (1). <a href="https://doi.org/10.1038/s41467-025-60434-9">https://doi.org/10.1038/s41467-025-60434-9</a>.
+</div>
+<div id="ref-mcqueen2016megaman" class="csl-entry" role="listitem">
+McQueen, James, Marina Meilă, Jacob VanderPlas, and Zhongyue Zhang. 2016. <span>“Megaman: Scalable Manifold Learning in Python.”</span> <em>Journal of Machine Learning Research</em> 17 (148): 1–5.
 </div>
 <div id="ref-mecham2010supervised" class="csl-entry" role="listitem">
 Mecham, Brigham H, Peter S Nelson, and John D Storey. 2010. <span>“Supervised Normalization of Microarrays.”</span> <em>Bioinformatics</em> 26 (10): 1308–15.
@@ -1009,6 +1216,15 @@ Offord, Catherine. 2024. <span>“Journal Retracts Influential Cancer Microbiome
 <div id="ref-Oliveira2025" class="csl-entry" role="listitem">
 Oliveira, Michelli Faria de, Juan Pablo Romero, Meii Chung, et al. 2025. <span>“High-Definition Spatial Transcriptomic Profiling of Immune Cell Populations in Colorectal Cancer.”</span> <em>Nature Genetics</em> 57 (6): 1512–23. <a href="https://doi.org/10.1038/s41588-025-02193-3">https://doi.org/10.1038/s41588-025-02193-3</a>.
 </div>
+<div id="ref-perrault2006metric" class="csl-entry" role="listitem">
+Perrault-Joncas, Dominique, and Marina Meila. 2006. <span>“Metric Learning of Manifolds.”</span> <em>Semisupervised Learn</em> 1: 293–306.
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3>References (cont.)</h3>
+<div id="refs-3" class="references csl-bib-body" role="list">
 <div id="ref-Poore2020" class="csl-entry" role="listitem">
 Poore, Gregory D., Evguenia Kopylova, Qiyun Zhu, et al. 2020. <span>“RETRACTED ARTICLE: Microbiome Analyses of Blood and Tissues Suggest Cancer Diagnostic Approach.”</span> <em>Nature</em> 579 (7800): 567–74. <a href="https://doi.org/10.1038/s41586-020-2095-1">https://doi.org/10.1038/s41586-020-2095-1</a>.
 </div>
@@ -1024,12 +1240,6 @@ Sepich-Poore, Gregory D., Evguenia Kopylova, Qiyun Zhu, et al. 2023. <em>Reply t
 <div id="ref-SepichPoore2024" class="csl-entry" role="listitem">
 Sepich-Poore, Gregory D., Daniel McDonald, Evguenia Kopylova, et al. 2024. <span>“Robustness of Cancer Microbiome Signals over a Broad Range of Methodological Variation.”</span> <em>Oncogene</em> 43 (15): 1127–48. <a href="https://doi.org/10.1038/s41388-024-02974-w">https://doi.org/10.1038/s41388-024-02974-w</a>.
 </div>
-</div>
-</section>
-<section class="slide level2">
-
-<h3>References (cont.)</h3>
-<div id="refs-3" class="references csl-bib-body" role="list">
 <div id="ref-Su2020" class="csl-entry" role="listitem">
 Su, Yapeng, Daniel Chen, Dan Yuan, et al. 2020. <span>“Multi-Omics Resolves a Sharp Disease-State Shift Between Mild and Moderate COVID-19.”</span> <em>Cell</em> 183 (6): 1479–1495.e20. <a href="https://doi.org/10.1016/j.cell.2020.10.037">https://doi.org/10.1016/j.cell.2020.10.037</a>.
 </div>
@@ -1468,6 +1678,7 @@ Xia, Lucy, Christy Lee, and Jingyi Jessica Li. 2024. <span>“Statistical Method
     <script>videojs(video_shortcode_videojs_video1);</script>
     <script>videojs(video_shortcode_videojs_video2);</script>
     <script>videojs(video_shortcode_videojs_video3);</script>
+    <script>videojs(video_shortcode_videojs_video4);</script>
     
 
 </body></html>

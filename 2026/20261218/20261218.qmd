@@ -170,9 +170,17 @@ accordingly.
 
 ---
 
+### Interactions
+
+We can use a search bar to look up groups we care about in advance.
+
+{{<video figures/search.mp4>}}
+
+---
+
 ### Pseudobulk Data
 
-This idea works whenever you cared about hierarchically organized compositions,
+This idea works whenever you care about hierarchically organized compositions,
 like this COVID-19 immunology data from @Su2020.
 
 ![](figures/phylobar-immunology.png)
@@ -479,9 +487,9 @@ data analysis [@Sankaran2023; @Sankaran2024-gb].
 
 <img class="inline-icon" src="figures/noun-labs-99456.png" width="40" alt=""/> **Design experiments** that have high power to detect subtle signals.
 
-<img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""/> **Articulate hypotheses** that are hard to express mathematically.
-
 <img class="inline-icon" src="figures/noun-benchmark-7569457.png" width="40" alt=""/> **Benchmark methods** and identify gaps in the literature.
+
+<img class="inline-icon" src="figures/noun-checkmark-7518321.png" width="40" alt=""/> **Sanity check** analyses that are difficult to verify from first principles.
 
 <br/>
 It's worthwhile to treat simulation design with the same formality as methods
@@ -495,7 +503,7 @@ development.
 <img src="figures/retraction.png"/>
 :::
 
-In June 2024, _Nature_ retracted a paper [@Poore2020] that claimed
+In June 2024, _Nature_ retracted a paper [@Poore2020] that claimed to
 identify microbiome signatures of cancer. This came after one year's worth of
 debate [@Gihawi2023; @SepichPoore2023; @SepichPoore2024]
 about the data analysis.
@@ -518,7 +526,7 @@ to learn about batch effects and correction methods.
 
 Gerry Tonkin-Hill has an excellent re-analysis
 [@githubGitHubGtonkinhillTCGA_analysis] of the data from
-[@Poore2020] which sheds light what was likely the source of the
+[@Poore2020] which sheds light on what was likely the source of the
 phantom signals. The first part is a simulation.
 
 :::: {.columns}
@@ -575,125 +583,7 @@ cancer types. Then again, this simulation is quite unrealistic.
 
 ---
 
-
-### Challenges
-
-Simulation interfaces often suffer from what researchers in human-computer interfaces call interaction gulfs [@Hutchins1985-oz].
-It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.
-
-::: {style="text-align: center;"}
-<img src="figures/interaction_gulfs.png" width=800/>
-:::
-
----
-
-<g style="font-size: 36px">
-<b>Main Idea: Apply interactive computing principles to multi-omics simulation.</b>
-</g>
-<br/>
-<br/>
-
-<img class="inline-icon" src="figures/Lego_Brick_4.svg" width="50" alt=""/> <span style="color:#025E73">Modularity</span>: We should be able to build
-problem-specific simulators by composing simple pieces.
-
-<img class="inline-icon" src="figures/computer_mouse.png" width="35" alt=""/> <span style="color:#D94E4E">Interactivity</span>: We should give domain
-researchers agency in designing, evaluating, and modifying statistical
-hypotheses.
-
-<img class="inline-icon" src="figures/speech_bubbles.png" width="70" alt=""/> <span style="color:#378C5C">Cooperation</span>: Science is a social activity, and good
-tools  allow researchers to build upon one another's work.
-
----
-
-### Nouns & Verbs
-
-We can break the interface design question into two parts.
-
-1. **Data Structures**: How can we represent the simulator in a way that is both
-transparent to a human and precise enough for a computer?
-
-1. **Operations**: How can we encourage users to study and tinker with the data
-structures?
-
-If the resulting grammar is expressive enough, then researchers will be able to
-solve problems we may not have anticipated.
-
-```{r, read_data, echo = FALSE}
-#sce <- readRDS(url("https://go.wisc.edu/77uf3h"))[1:10, ]
-sce <- readRDS("data/PANCREAS_sce.rds")
-```
-
----
-
-### Verbs: <span style="color:#025E73">Nullify</span>
-
-1. This example is from a longitudinal microbiome study about the proteins
-present in a mouse model of Huntington's Disease [@kong2020microbiome].
-2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
-
-:::: {.columns}
-::: {.column width="75%"}
-<img src="figures/nulls_unaltered.png"/>
-:::
-::: {.column width="25%"}
-<img src="figures/pairwise_cors.png"/>
-:::
-::::
-
----
-
-### Verbs: <span style="color:#025E73">Nullify</span>
-
-1. This example is from a longitudinal microbiome study about the proteins
-present in a mouse model of Huntington's Disease
-[@kong2020microbiome].
-2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
-
-:::: {.columns}
-::: {.column width="75%"}
-<img src="figures/altered_ns.png"/>
-:::
-::: {.column width="25%"}
-<img src="figures/pairwise_cors_altered.png"/>
-:::
-::::
-
----
-
-### Verbs: <span style="color:#025E73">Join</span>
-
-We make it possible to combine simulators like Lego blocks.
-
-```{python illustrate_joins, echo = TRUE, eval = FALSE}
-models = {
-    "rna": simulators.SpatialNegBinCopula(mean_formula="~ cell_type", **spatial_settings),
-    "methyl": simulators.SpatialBernoulliCopula(mean_formula="~ cell_type", **spatial_settings),
-}
-```
-
-<img src="figures/simulator_join_motivation.png"/>
-
----
-
-### Verbs: <span style="color:#025E73">Join</span>
-
-This can be done by conditioning them on shared latent structure.  We can plug
-in different data integration methods (here we use scJoint).
-
-```{python join_simulators, echo = TRUE, eval = FALSE}
-integrator = ScJointIntegrator()
-joint = simulators.shared_latent(models, integrator=integrator)
-joint.fit(training)
-```
-
-::: {style="text-align: center;"}
-<img src="figures/simulator_join.png" width = 1200/>
-:::
-
----
-
-
-### Articulating Hypotheses: Spatial Domains
+### Sanity Checks: Spatial Domains
 
 The domain detection problem has attracted substantial interest in spatial omics
 [@Cai2026]. The goals are to,
@@ -812,13 +702,13 @@ function and $\Phi$ is the analog for the standard normal.
 X_{ng}\sim &\mathrm{NB}(\mu_{ng},\varphi_g) \\
 &\log\mu_{ng}=\beta_g+\underbrace{f_g(z_n)}_{\text{smooth}}
 \end{align*}
-Here $z_n=(x_n,y_n)$ es cell $n$'s location.
+Here $z_n=(x_n,y_n)$ is cell $n$'s location.
 
 ---
 
-### <span style="color:#558f55">Test Statistics</span>
+### <span style="color:#558f55">Scores</span>
 
-Large statistics $s_g$ indicate that gene $g$ has a large expression difference across clusters.
+Large scores $s_g$ indicate that gene $g$ has a large expression difference across clusters.
 
 $$
 {\color{#558f55}s_g}(X)=-\log p_g(X)
@@ -830,28 +720,28 @@ Here is pseudocode for the cluster-then-test procedure,
 
 ::: {.centered-code}
 ```
-test_statistics(X):
+scores(X):
     labels <- cluster(X)               # e.g., k-means with k = 2
     for each gene g:
         p_g <- test(X[, g] ~ labels)   # e.g., t-test
         s_g <- -log(p_g)
     return [s_1, ..., s_G]
 
-s(X) = test_statistics(X)     # real data
-s(X0) = test_statistics(X0)   # synthetic null
+s(X) = scores(X)     # real data
+s(X0) = scores(X0)   # synthetic null
 ```
 :::
 
 ---
 
-### <span style="color:#D94E4E">Contrast Scores</span>
+### <span style="color:#D94E4E">Contrast Statistics</span>
 
 :::: {.columns}
 ::: {.column width="45%"}
 ![](figures/clusterde_sketches/score_comparison.png){fig-align="center" height="480"}
 :::
 ::: {.column width="55%"}
-The contrast score measures how much the statistic changes between the null and
+The contrast statistics measures how much the scores changes between the null and
 the real data.
 
 $$
@@ -938,14 +828,6 @@ adjacent components (FDR 5%).
 
 ---
 
-### ClusterDE Selected Gene
-
-![](figures/s23_selected_gene.png){fig-align="center" height="430"}
-
-ClusterDE selects **IGKC** (`ENSG00000211592`) for higher expression in domain 3 than 7.
-
----
-
 ### Naive Selected Genes
 
 ![](figures/s24_naive_only_genes.png){fig-align="center" height="430"}
@@ -956,11 +838,19 @@ challenging.
 
 ---
 
+### ClusterDE Selected Gene
+
+![](figures/s23_selected_gene.png){fig-align="center" height="430"}
+
+ClusterDE selects **IGKC** (`ENSG00000211592`) for higher expression in domain 3 than 7.
+
+---
+
 ### Software and Resources
 
-All the examples I discussed today can be run from online tutorials:
+We are always writing new simulation software and examples.
 
-  * scDesigner simulation package ([https://go.wisc.edu/oj91t9](https://go.wisc.edu/oj91t9))
+  * scDesigner simulation package ([go.wisc.edu/oj91t9](https://go.wisc.edu/oj91t9))
   * Simulation for Microbiome Analysis ([go.wisc.edu/wnj5p9](https://go.wisc.edu/wnj5p9))
   * Generative Models Examples ([go.wisc.edu/ax73qb](https://go.wisc.edu/ax73qb))
 
@@ -977,5 +867,393 @@ Our workshop materials are online:
 * Collaborators: Shuzhen Zhang, Marina Meila, Jiadong Mao, Saritha Kodikara, Kim-Anh Le Cao, Yiwen Yang, Qingyang Wang, Jingyi Jessica Li, Andres Colubri
 * Lab Members: Megan Kuo, Yuliang Peng, Langtian Ma, Cameron Jones, Jiaxin Ye, Helena Huang, Jiarui Gong
 * Funding: NIGMS R01GM152744, NIAID R01AI184095, Gates INV-072185, NIH R01HG014687
+
+---
+
+### Challenges
+
+Simulation interfaces often suffer from what researchers in human-computer interaction call interaction gulfs [@Hutchins1985-oz].
+It is hard to quickly specify a data generating process, evaluate its properties, and then iterate.
+
+::: {style="text-align: center;"}
+<img src="figures/interaction_gulfs.png" width=800/>
+:::
+
+---
+
+### Nouns & Verbs
+
+We can break the interface design question into two parts.
+
+1. **Data Structures**: How can we represent the simulator in a way that is both
+transparent to a human and precise enough for a computer?
+
+1. **Operations**: How can we encourage users to study and tinker with the data
+structures?
+
+If the resulting grammar is expressive enough, then researchers will be able to
+solve problems we may not have anticipated.
+
+```{r, read_data, echo = FALSE}
+#sce <- readRDS(url("https://go.wisc.edu/77uf3h"))[1:10, ]
+sce <- readRDS("data/PANCREAS_sce.rds")
+```
+
+---
+
+### Verbs: <span style="color:#025E73">Nullify</span>
+
+1. This example is from a longitudinal microbiome study about the proteins
+present in a mouse model of Huntington's Disease [@kong2020microbiome].
+2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
+
+:::: {.columns}
+::: {.column width="75%"}
+<img src="figures/nulls_unaltered.png"/>
+:::
+::: {.column width="25%"}
+<img src="figures/pairwise_cors.png"/>
+:::
+::::
+
+---
+
+### Verbs: <span style="color:#025E73">Nullify</span>
+
+1. This example is from a longitudinal microbiome study about the proteins
+present in a mouse model of Huntington's Disease
+[@kong2020microbiome].
+2. We can use `nullify` to define a synthetic null with no disease effect for a known subset of genes.
+
+:::: {.columns}
+::: {.column width="75%"}
+<img src="figures/altered_ns.png"/>
+:::
+::: {.column width="25%"}
+<img src="figures/pairwise_cors_altered.png"/>
+:::
+::::
+
+---
+
+### Verbs: <span style="color:#025E73">Join</span>
+
+We make it possible to combine simulators like Lego blocks.
+
+```{python illustrate_joins, echo = TRUE, eval = FALSE}
+models = {
+    "rna": simulators.SpatialNegBinCopula(mean_formula="~ cell_type", **spatial_settings),
+    "methyl": simulators.SpatialBernoulliCopula(mean_formula="~ cell_type", **spatial_settings),
+}
+```
+
+<img src="figures/simulator_join_motivation.png"/>
+
+---
+
+### Verbs: <span style="color:#025E73">Join</span>
+
+This can be done by conditioning them on shared latent structure.  We can plug
+in different data integration methods (here we use scJoint).
+
+```{python join_simulators, echo = TRUE, eval = FALSE}
+integrator = ScJointIntegrator()
+joint = simulators.shared_latent(models, integrator=integrator)
+joint.fit(training)
+```
+
+::: {style="text-align: center;"}
+<img src="figures/simulator_join.png" width = 1200/>
+:::
+
+---
+
+### RMetric Motivation
+
+The RMetric algorithm [@perrault2006metric; @mcqueen2016megaman] quantifies
+distortion geometrically. To motivate the algorithm, consider the distortion
+induced by mapping the sphere into latitude/longitude coordinates.
+
+![](figures/sphere_embedding_setup.png){width=800}
+
+---
+
+### Half-Sphere Parameterization
+
+Parameterize points on $\mathcal{M}$ using spherical coordinates:
+
+\begin{align*}
+\mathbf{x}\left(p\right) = \left(\cos\varphi\cos\theta, \cos\varphi \sin\theta, \sin\varphi\right)
+\end{align*}
+
+The associated (latitude, longitude) embedding is
+
+\begin{align*}
+\mathbf{z}\left(p\right) =
+\left(\theta\left(p\right), \varphi\left(p\right)\right).
+\end{align*}
+
+![](figures/sphere_embedding_setup.png){width=800}
+
+---
+
+### Pushforward Metric
+
+What does a small step in the embedding space correspond to in $\mathcal{M}$? The pushforward metric answers this,
+
+\begin{align*}
+g_{ij} = \left\langle \frac{\partial\mathbf{x}}{\partial z^i}, \frac{\partial\mathbf{x}}{\partial z^j}\right\rangle_{\mathbb{R}^3}
+\end{align*}
+
+This varies across $p \in \mathcal{M}$ but we suppress it from the notation.
+
+![](figures/dx_dphi.png){width=800}
+
+---
+
+### Pushforward Metric
+
+In the sphere example, these derivatives can be directly computed and to obtain,
+
+\begin{align*}
+G = \begin{pmatrix} \cos^2\varphi & 0 \\ 0 & 1 \end{pmatrix}
+\end{align*}
+Near the equator ($\varphi \approx 0$), a small step in $\theta$ covers more
+distance than near the north pole ($\varphi \approx \frac{\pi}{2}$).
+
+![](figures/dx_dphi.png){width=800}
+
+---
+
+### Dual Pushforward Metric
+
+Alternatively, the gradients $\nabla z^i$ of the embedding dimensions also
+reflect distortion.
+
+![](figures/gradients_z_theta.png){width=1000}
+
+Since the level sets of $z^\theta$ become more compressed near the poles, the
+gradients $\nabla z^\theta$ become larger there.
+
+---
+
+### Dual Pushforward Metric
+
+Alternatively, the gradients $\nabla z^i$ of the embedding dimensions also
+reflect distortion.
+
+![](figures/level_sets_phi.png){width=1000}
+
+In contrast, the gradients $\nabla z^{\varphi}$ don't depend on $\varphi$.
+
+---
+
+### Dual Pushforward Metric
+
+This gradient information can be stored in the matrix $H$ with elements,
+
+\begin{align*}
+h^{ij} = \langle \nabla z^i, \nabla z^j \rangle_{g_{0}}
+\end{align*}
+where $g_{0}$ is the metric on $\mathcal{M}$ inherited from the ambient space.
+
+<br/>
+<br/>
+
+_$H$ is computable from data while $G$ requires an explicit manifold
+parameterization._
+
+---
+
+### Dual Pushforward Metric
+
+In our running example,
+
+\begin{align*}
+H = \begin{pmatrix} 1/\cos^2\varphi & 0 \\ 0 & 1 \end{pmatrix}
+\end{align*}
+
+We can see that $H = G^{-1}$ and that is actually true more generally.
+
+---
+
+### Product Rule for Laplacians
+
+For any $f$ and $g$, the Laplacian $\Delta$ satisfies,
+\begin{align*}
+\Delta(fg) = f\,\Delta g + g\,\Delta f + 2\langle \nabla f, \nabla g \rangle_{g_{0}}
+\end{align*}
+
+Setting $f = z^i$, $g = z^j$ and rearranging,
+\begin{align*}
+h^{ij} = \langle \nabla z^i, \nabla z^j \rangle_{g_0} = \frac{1}{2}\left[\Delta(z^i z^j) - z^i\Delta z^j - z^j\Delta z^i\right]
+\end{align*}
+
+Since there are methods for estimating $\Delta$ from data [@Hein2005;
+@Coifman2006], we also have a practical method for approximating local
+distortions $H$!
+
+---
+
+### Graph Laplacian
+
+To compute $L$, we use the estimator from [@Coifman2006].
+
+1. Build the kernel matrix $W_{kl} = \exp(-\|X_k - X_l\|^2 / h)$, where $h$ is a bandwidth hyperparameter.
+
+2. Normalize both columns and rows.
+\begin{align*}
+D &= \text{diag}(W\mathbf{1}) \qquad \tilde{W} = D^{-1}WD^{-1}  \\
+\tilde{D} &= \text{diag}(\tilde{W}\mathbf{1}) \qquad L = \tilde{D}^{-1}\tilde{W}
+\end{align*}
+Column normalization accounts for differences in sampling density.
+
+---
+
+### Derivation of $G$
+
+First note that,
+\begin{align*}
+\frac{\partial\mathbf{x}}{\partial \theta} = \left(-\cos\varphi\sin\theta, \cos\varphi\cos\theta, 0\right).
+\end{align*}
+Therefore,
+\begin{align*}
+g_{11} &= \left\langle \frac{\partial\mathbf{x}}{\partial \theta}, \frac{\partial\mathbf{x}}{\partial \theta}\right\rangle_{\mathbb{R}^3} \\
+&= \cos^2\varphi\sin^2\theta + \cos^2\varphi\cos^2\theta \\
+&= \cos^2\varphi
+\end{align*}
+
+---
+
+### Derivation of $H$ from $\Delta\left(fg\right)$
+
+By the product formula with $z^1 = \theta$:
+\begin{align*}
+h^{11} = \langle \nabla \theta, \nabla \theta \rangle_{g_0} = \frac{1}{2}\left[\Delta(\theta^2) - 2\theta\Delta\theta\right]
+\end{align*}
+
+---
+
+### Derivation of $H$ from $\Delta\left(fg\right)$
+
+The general formula for the Laplace-Beltrami operator is
+$$\Delta f = \frac{1}{\sqrt{\det G}}\sum_{i,j}\frac{\partial}{\partial z^i}\left(\sqrt{\det G}\, g^{ij}\frac{\partial f}{\partial z^j}\right).$$
+
+Since $\det(G) = \cos^2\varphi$ and the off-diagonal $g^{ij}$ are zero,
+\begin{align*}
+\Delta f = \frac{1}{\cos^2\varphi}\frac{\partial^2 f}{\partial\theta^2} + \frac{1}{\cos\varphi}\frac{\partial}{\partial\varphi}\left(\cos\varphi\frac{\partial f}{\partial\varphi}\right)
+\end{align*}
+
+---
+
+### Derivation of $H$ from $\Delta\left(fg\right)$
+
+We can plug in the choices of $f$ that we care about,
+\begin{align*}
+\Delta\theta &= 0\\
+\Delta(\theta^2) &= \frac{1}{\cos^2\varphi}\frac{\partial^2(\theta^2)}{\partial\theta^2} = \frac{2}{\cos^2\varphi}
+\end{align*}
+
+and then substitute into the formula from 2 slides ago,
+\begin{align*}
+h^{11} = \frac{1}{2}\left[\frac{2}{\cos^2\varphi} - 2\theta \cdot 0\right] = \frac{1}{\cos^2\varphi}.
+\end{align*}
+
+---
+
+### RMetric Implementation
+
+Let $z_{k} \in \mathbb{R}^{N}$ be the $k^{th}$ embedding dimension. Let $L$ be
+the doubly-normalized graph Laplacian [@Coifman2006]. Compute
+
+\begin{align*}
+H_{kk'}^{(\cdot)} := \frac{1}{2}\left[L\left(z_{k} \circ z_{k'}\right) - z_{k} \circ \left(L z_{k'}\right) - z_{k'} \circ \left(L z_{k}\right)  \right] \in \mathbb{R}^{N}
+\end{align*}
+
+The embedding distortion for sample $n$ is given by $H^{(n)} \in \mathbb{R}^{K
+\times K}$
+
+![](figures/g_kl.png){width=350}
+
+---
+
+### Interpretation
+
+For a $K$-dimensional embedding map, it returns a collection of matrices
+$H_{n} \in \mathbb{R}^{K \times K}$ showing how each dimension is dilated or
+compressed.
+
+![](figures/manifold_overview.png)
+
+---
+
+### Interpretation
+
+For a $K$-dimensional embedding map, it returns a collection of matrices
+$H_{n} \in \mathbb{R}^{K \times K}$ showing how each dimension is dilated or
+compressed.
+
+![](figures/density_shrinks.png)
+
+In this neighborhood, $H_{n} \approx \begin{pmatrix} 0.5 & 0 \\ 0 & 0.5 \end{pmatrix}$.
+
+---
+
+### Interpretation
+
+For a $K$-dimensional embedding map, it returns a collection of matrices
+$H_{n} \in \mathbb{R}^{K \times K}$ showing how each dimension is dilated or
+compressed.
+
+![](figures/density_stretch.png)
+
+In this neighborhood $H_{n} \approx \begin{pmatrix} 2 & 0 \\ 0 & 0.5 \end{pmatrix}$.
+
+---
+
+### Interpretation
+
+For a $K$-dimensional embedding map, it returns a collection of matrices
+$H_{n} \in \mathbb{R}^{K \times K}$ showing how each dimension is dilated or
+compressed.
+
+![](figures/embedding_shear.png)
+
+In this neighborhood, $H_{n} \approx \begin{pmatrix} 0.7 & 0.2 \\ 0.2 & 0.6 \end{pmatrix}$.
+
+---
+
+
+### Interaction Gulfs
+
+There are two classic challenges in interactive interfaces [@Hutchins1985],
+
+- Gulf of Execution: The gap between what you want to do and how you specify it in the system.
+
+![](figures/interaction_gulfs.png){width=600}
+
+These challenges also apply to interactive data analysis.
+
+---
+
+### Interaction Gulfs
+
+There are two classic challenges in interactive interfaces [@Hutchins1985],
+
+- Gulf of Evaluation: The gap between what the system shows you and an understanding of what it represents.
+
+![](figures/interaction_gulfs.png){width=600}
+
+These challenges also apply to interactive data analysis.
+
+---
+
+### Comparison with LOO-map
+
+The stability-based algorithm [@Liu2025] gives a similar
+interpretation. But the visual encoding is more subtle, and the leave-one-out
+approach is time consuming even with approximations.
+
+![](figures/p_scores_0.5.png){width=600}
 
 ---
